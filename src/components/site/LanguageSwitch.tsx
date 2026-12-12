@@ -25,7 +25,7 @@ export function LanguageSwitch({ path }: { path: string }) {
             if (l !== lang) {
               track("language_switch", { from: lang, to: l });
             }
-            document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax`;
+            document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=31536000; samesite=lax; secure`;
           }}
           className={clsx(
             "rounded-full px-100 py-50 transition",
