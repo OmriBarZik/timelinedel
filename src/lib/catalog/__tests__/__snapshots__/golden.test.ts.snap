@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`daily picks are stable 1`] = `
+[
+  "2026-10-20 fus-ro-dah,antoine-dodson-bed-intruder,tung-tung-tung-sahur,the-floss,perfectly-balanced 2006 obama-awards-obama-a-medal,420doggface208s-dreams-skateboarding-video,galaxy-brain,stonks,confused-nick-young-swaggy-p,jesse-we-need-to-cook,goblin-mode,vibe-check,smurf-cat,for-the-better-right 2005",
+  "2026-10-21 u-mad,ermahgerd,handsome-squidward-squidward-falling,this-is-sparta,gigachad 2018 nothing-beats-a-jet2-holiday,kombucha-girl-trying-kombucha-for-the-first-time,wait-its-all-ohio-always-has-been,the-rocks-eyebrow-raise,leonardo-dicaprio-laughing,how-often-do-you-think-about-the-roman-empire,all-the-things,running-in-the-90s,damn-daniel,lolcats 2011",
+  "2026-10-22 ballerina-cappuccina-italian-brainrot,advice-dog,i-am-once-again-asking-for-your-financial-support,gigachad,polite-cat 2019 david-after-dentist,kermit-sipping-tea-but-thats-none-of-my-business,is-this-a-pigeon,its-free-real-estate,charlie-the-unicorn,baby-shark,badger-badger-badger,this-is-sparta,rizz-unspoken-rizz,brat-summer 2014",
+  "2026-10-23 two-guys-on-a-bus,this-is-fine,panik-kalm,cash-me-ousside-howbow-dah,hotline-bling 2014 philosoraptor,longcat,balenciaga-ai-videos,aura-farming,schrute-facts,conspiracy-keanu,press-f-to-pay-respects,pen-pineapple-apple-pen,sanic-hegehog,for-the-better-right 2009",
+  "2026-10-24 awkward-moment-seal,socially-awkward-penguin,bad-luck-brian,chuck-norris-facts,balenciaga-ai-videos 2011 dont-talk-to-me-or-my-son-ever-again,sigma-males,spider-man-pointing-at-spider-man,lord-marquaad-e,badger-badger-badger,ight-imma-head-out,surprised-kitty,charlie-the-unicorn,hide-the-pain-harold,fortnite-default-dance 2001",
+  "2026-10-25 brat-summer,sanic-hegehog,amogus,futurama-fry-not-sure-if,will-smith-slapping-chris-rock 2020 philosoraptor,smurf-cat,ice-bucket-challenge,yelling-goat-screaming-goat,damn-daniel,pepe-the-frog,dont-talk-to-me-or-my-son-ever-again,spongegar-primitive-sponge-caveman-spongebob,bad-luck-brian,drakeposting 2022",
+  "2026-10-26 confused-nick-young-swaggy-p,the-rocks-eyebrow-raise,you-died,italian-brainrot-ai-italian-animals,handsome-squidward-squidward-falling 2020 arthurs-fist,bongo-cat,awkward-look-monkey-puppet,ballerina-cappuccina-italian-brainrot,afraid-to-ask-andy,kombucha-girl-trying-kombucha-for-the-first-time,corn-kid-corn-song-tiktok,me-gusta,amogus,lil-bub 2024",
+  "2026-10-27 epic-sax-guy,one-does-not-simply-walk-into-mordor,blinking-white-guy,dancing-baby,that-escalated-quickly 2011 maru-the-cat,running-away-balloon,lolcats,galaxy-brain,woman-yelling-at-a-cat,y-u-no-guy,menacing,savage-patrick,barbenheimer,baby-yoda-grogu 2002",
+  "2026-10-28 karen,we-did-it-reddit,brat-summer,rage-comics,confused-math-lady 2004 fortnite-default-dance,lolcats,chocolate-rain,double-rainbow,david-after-dentist,confused-travolta,ridiculously-photogenic-guy,brace-yourselves-winter-is-coming,you-dont-say-3,star-wars-kid 2008",
+  "2026-10-29 pablo-escobar-waiting,the-dress-what-color-is-this-dress,huh-cat,its-free-real-estate,this-is-sparta 2008 wait-its-all-ohio-always-has-been,xzibit-yo-dawg,sad-affleck,we-did-it-reddit,moth-lamp,rickroll,wojak,drakeposting,potter-puppet-pals,advice-dog 2017",
+  "2026-10-30 caramelldansen,how-often-do-you-think-about-the-roman-empire,leonardo-dicaprio-laughing,surprised-kitty,is-mayonnaise-an-instrument 2018 spider-man-pointing-at-spider-man,draw-25,grus-plan,blinking-white-guy,salt-bae,american-chopper-argument,yanny-or-laurel,two-guys-on-a-bus,advice-dog,mocking-spongebob 2018",
+  "2026-10-31 hampster-dance,corn-kid-corn-song-tiktok,brace-yourselves-winter-is-coming,crying-michael-jordan,ultra-instinct-shaggy 2018 overly-attached-girlfriend,nobody,afraid-to-ask-andy,sigma-males,420doggface208s-dreams-skateboarding-video,blinking-white-guy,cereal-guy,me-gusta,huh-cat,mewing 2018",
+  "2026-11-01 ylvis-the-fox,leeroy-jenkins,hello-there,flipping-tables,running-in-the-90s 2009 polite-cat,its-dangerous-to-go-alone-take-this,world-record-egg,lord-marquaad-e,nothing-beats-a-jet2-holiday,bongo-cat,buzz-lightyear-everywhere-x-x-everywhere,spider-man-pointing-at-spider-man,ancient-aliens,planking 2009",
+  "2026-11-02 pen-pineapple-apple-pen,balenciaga-ai-videos,is-this-a-jojo-reference,stonks,tralalero-tralala 2015 huh-cat,theyre-taking-the-hobbits-to-isengard,planking,moo-deng-the-baby-hippo,numa-numa,ballerina-cappuccina-italian-brainrot,i-know-that-feel-bro,socially-awkward-penguin,for-the-better-right,schrute-facts 2017",
+  "2026-11-03 ultra-instinct-shaggy,bad-luck-brian,is-mayonnaise-an-instrument,nope-chuck-testa,panik-kalm 2014 super-bowl-xlix-halftime-left-shark,brat-summer,karen,surprised-pikachu,npc-wojak,hotline-bling,distracted-boyfriend,that-escalated-quickly,huh-cat,amogus 2017",
+  "2026-11-04 lenny-face,blinking-white-guy,swole-doge-vs-cheems,brat-summer,baby-shark 2010 elmo-rise,goblin-mode,me-gusta,courage-wolf,obama-awards-obama-a-medal,bongo-cat,mocking-spongebob,xzibit-yo-dawg,yanny-or-laurel,world-record-egg 2002",
+  "2026-11-05 gotta-go-fast,swole-doge-vs-cheems,afraid-to-ask-andy,wait-its-all-ohio-always-has-been,aura-farming 2010 harlem-shake,crying-michael-jordan,chuck-norris-facts,bernie-sanders-wearing-mittens-sitting-in-a-chair,numa-numa,maru-the-cat,courage-wolf,goblin-mode,is-this-a-pigeon,ridiculously-photogenic-guy 2008",
+  "2026-11-06 pen-pineapple-apple-pen,its-free-real-estate,swole-doge-vs-cheems,ultra-instinct-shaggy,u-mad 2011 kanye-interrupts-imma-let-you-finish,numa-numa,chocolate-rain,hello-there,the-scroll-of-truth,theyre-taking-the-hobbits-to-isengard,dramatic-chipmunk,moth-lamp,john-cena-speaking-chinese-and-eating-ice-cream-bing-chilling,ugly-sonic 2011",
+  "2026-11-07 hello-there,courage-wolf,panik-kalm,steven-crowders-change-my-mind-campus-sign,huh-cat 2023 amogus,surprised-kitty,hampster-dance,daily-struggle-two-buttons,vibe-check,o-rly,pen-pineapple-apple-pen,how-often-do-you-think-about-the-roman-empire,wakanda-forever,trollface 2015",
+  "2026-11-08 antoine-dodson-bed-intruder,cheems,grimace-shake-trend,darude-sandstorm,hide-the-pain-harold 2017 gigachad,its-a-trap,dramatic-chipmunk,karen,planking,spooky-scary-skeletons,kellys-shoes,corn-kid-corn-song-tiktok,smurf-cat,hampster-dance 1999",
+  "2026-11-09 doge,good-guy-greg,smurf-cat,dramatic-chipmunk,caramelldansen 2018 blinking-white-guy,matrix-morpheus,buzz-lightyear-everywhere-x-x-everywhere,big-chungus,star-wars-kid,rickroll,zerg-rush,pablo-escobar-waiting,420doggface208s-dreams-skateboarding-video,you-dont-say-3 2004",
+  "2026-11-10 hampster-dance,balenciaga-ai-videos,npc-wojak,leonardo-dicaprio-laughing,y-u-no-guy 2014 absolute-cinema,skibidi-toilet,keyboard-cat,double-rainbow,wait-its-all-ohio-always-has-been,big-floppa,the-scroll-of-truth,girl-dinner,star-wars-kid,is-mayonnaise-an-instrument 2011",
+  "2026-11-11 big-floppa,drakeposting,handsome-squidward-squidward-falling,brat-summer,tuxedo-winnie-the-pooh 2008 ancient-aliens,this-is-fine,keyboard-cat,dont-talk-to-me-or-my-son-ever-again,joker-stairs,imagination-spongebob,mocking-spongebob,crying-cat,sanic-hegehog,this-is-sparta 2014",
+  "2026-11-12 oh-no-cringe,peanut-butter-jelly-time,this-is-fine,karen,spider-man-pointing-at-spider-man 2012 awkward-look-monkey-puppet,scumbag-steve,big-floppa,socially-awkward-penguin,blinking-white-guy,surprised-pikachu,hotline-bling,rickroll,condescending-wonka-creepy-wonka,imagination-spongebob 2014",
+  "2026-11-13 ermahgerd,y-tho,bingus,corn-kid-corn-song-tiktok,baby-yoda-grogu 1998 kombucha-girl-trying-kombucha-for-the-first-time,evil-kermit,npc-wojak,gigachad,loss,coffin-dance-dancing-pallbearers,hotline-bling,yes-roundabout-to-be-continued,potter-puppet-pals,literally-me-copypasta 2008",
+  "2026-11-14 salt-bae,mannequin-challenge,its-a-trap,wakanda-forever,alex-from-target-alexfromtarget 2012 harlem-shake,jesse-we-need-to-cook,that-escalated-quickly,tuxedo-winnie-the-pooh,pen-pineapple-apple-pen,advice-dog,hide-the-pain-harold,ballerina-cappuccina-italian-brainrot,theyre-taking-the-hobbits-to-isengard,leonardo-dicaprio-laughing 2012",
+  "2026-11-15 ok-boomer,obama-awards-obama-a-medal,i-am-once-again-asking-for-your-financial-support,futurama-zoidberg-why-not-zoidberg,double-rainbow 2023 y-u-no-guy,moth-lamp,naruto-run,its-free-real-estate,falcon-punch,skibidi-toilet,chocolate-rain,brace-yourselves-winter-is-coming,dat-boi,tuxedo-winnie-the-pooh 2019",
+  "2026-11-16 corn-kid-corn-song-tiktok,hotline-bling,italian-brainrot-ai-italian-animals,running-in-the-90s,savage-patrick 2012 wait-its-all-ohio-always-has-been,skibidi-toilet,ballerina-cappuccina-italian-brainrot,challenge-accepted,420doggface208s-dreams-skateboarding-video,buzz-lightyear-everywhere-x-x-everywhere,rizz-unspoken-rizz,o-rly,barbenheimer,panik-kalm 2010",
+  "2026-11-17 grimace-shake-trend,rage-comics,vibe-check,its-dangerous-to-go-alone-take-this,surprised-kitty 2005 youre-breathtaking,ok-boomer,forever-alone,epic-sax-guy,ylvis-the-fox,smurf-cat,67-meme-six-seven,arthurs-fist,is-this-a-jojo-reference,moo-deng-the-baby-hippo 2006",
+  "2026-11-18 yelling-goat-screaming-goat,deal-with-it,potter-puppet-pals,ridiculously-photogenic-guy,good-guy-greg 2018 big-floppa,karen,you-know-nothing-jon-snow,wakanda-forever,running-in-the-90s,the-rocks-eyebrow-raise,rizz-unspoken-rizz,draw-25,gotta-go-fast,sweet-brown-aint-nobody-got-time-for-that 2024",
+]
+`;
+
+exports[`random: hashes with FNV-1a 1`] = `770396093`;
+
+exports[`random: is a deterministic PRNG in [0, 1) 1`] = `
+[
+  0.6011037519201636,
+  0.44829055899754167,
+  0.8524657934904099,
+  0.6697340414393693,
+  0.17481389874592423,
+]
+`;
+
+exports[`random: shuffles without losing or changing items 1`] = `
+[
+  11,
+  8,
+  17,
+  3,
+  12,
+  9,
+  16,
+  14,
+  13,
+  5,
+  2,
+  6,
+  7,
+  4,
+  15,
+  19,
+  10,
+  0,
+  1,
+  18,
+]
+`;
