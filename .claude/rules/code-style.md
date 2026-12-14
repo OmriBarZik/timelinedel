@@ -60,7 +60,7 @@ src/games/spindle/components/swipe/SwipeLine.tsx, swipe/card/SwipeCard.tsx
   `settings/`); pieces several screens use get their own (`deck/`, `swipe/`, `game/`, `result/`).
 - Tests sit in a `__tests__/` folder inside the folder they test (`sort/__tests__/SortGame.test.tsx`),
   which counts on its own too.
-- The same goes for `src/lib`, `src/hooks` and `src/test`: `lib/games/`, `hooks/swipe/`,
+- The same goes for each game's (and `src/shared`'s) `lib/`, `hooks/` and `test/`: `lib/games/`, `hooks/swipe/`,
   `test/fakes/`, …
 - Don't dodge the limit with vague folders (`misc/`, `other/`, `common/`): name a folder after the
   feature it holds.
@@ -77,12 +77,12 @@ function. Split the code rather than raising a limit.
 
 ## Languages
 
-`src/i18n/config.ts` is the only place that lists the supported languages. Everywhere else loops
+`src/shared/i18n/config.ts` is the only place that lists the supported languages. Everywhere else loops
 over `LOCALES` or uses the `Locale` type (not linted).
 
 ## Styling
 
-Every style comes from the design tokens in `src/app/styles/tokens.css` (see "Styling" in
+Every style comes from the design tokens in `src/shared/styles/tokens.css` (and each game's `styles/tokens.css`) (see "Styling" in
 CLAUDE.md). stylelint (`timelinedel/tokens-only`, `timelinedel/spacing-grid`) and oxlint
 (`timelinedel/no-raw-style`) enforce it.
 

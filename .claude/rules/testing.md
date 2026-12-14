@@ -15,7 +15,7 @@ Run the real code, and fake only the outside world, as small recording fakes in 
 the fake recorded.
 
 - No `vi.mock`, `vi.fn` or `vi.spyOn`: oxlint's `vitest/no-restricted-vi-methods` rejects them.
-- The one exception is `@/i18n/server` in `Pages.test.tsx`, since `next/root-params` only exists
+- The one exception is the i18n `server` module (each game's `Pages.test.tsx`, and `@/hub/i18n/server` in `HubPage.test.tsx`), since `next/root-params` only exists
   inside a Next build. A new exception needs a disable comment saying why it can't be avoided.
 
 ## Real input
