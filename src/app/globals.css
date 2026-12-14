@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "../shared/styles/tokens.css";
+@import "../shared/styles/base.css";
+@import "../hub/styles/hub.css";
+@import "../games/spindle/styles/spindle.css";
+@import "../games/filmdle/styles/filmdle.css";
+@import "../games/memeler/styles/memeler.css";

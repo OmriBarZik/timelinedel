@@ -1,0 +1,9 @@
+/*
+ * Filmdle's styles. src/app/globals.css loads every game's, so a rule here must not clash
+ * with another game's: its sizes, home page and swipe line are scoped to `.theme-filmdle` (its
+ * layout's wrapper), and its other class names are its own (`poster-*`).
+ */
+@import "./tokens.css";
+@import "./poster.css";
+@import "./home.css";
+@import "./swipe.css";
