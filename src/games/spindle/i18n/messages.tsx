@@ -16,6 +16,8 @@ export type Messages = {
     description: string;
     sortTitle: string;
     marathonTitle: string;
+    /** A genre's Marathon page (`/marathon/metal`). */
+    genreTitle: (name: string) => string;
     timelineTitle: string;
     settingsTitle: string;
   };
@@ -160,6 +162,7 @@ const en: Messages = {
       "Listen to songs without seeing the titles and put them in order by release year. A new puzzle every day.",
     sortTitle: "Daily Five · Spindle",
     marathonTitle: "Marathon · Spindle",
+    genreTitle: (name) => `${name} · Marathon · Spindle`,
     timelineTitle: "Daily Timeline · Spindle",
     settingsTitle: "Settings · Spindle",
   },
@@ -366,6 +369,7 @@ const he: Messages = {
       "האזינו לשירים בלי לראות את השמות שלהם וסדרו אותם לפי שנת היציאה. חידה חדשה בכל יום.",
     sortTitle: "החמישייה היומית · Spindle",
     marathonTitle: "מרתון · Spindle",
+    genreTitle: (name) => `${name} · מרתון · Spindle`,
     timelineTitle: "ציר הזמן היומי · Spindle",
     settingsTitle: "הגדרות · Spindle",
   },

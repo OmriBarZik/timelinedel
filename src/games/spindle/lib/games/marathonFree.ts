@@ -20,7 +20,9 @@ import {
  * (a challenge). A challenge can be played before the day's run.
  *
  * A genre run (picked on the home page) is a free-play run of one genre's songs. It can be
- * played any time, even before the day's run, and "Play again" keeps its genre.
+ * played any time, even before the day's run, and "Play again" keeps its genre. Each genre
+ * has its own page (`/marathon/metal`), and a run only shows on its own genre's page: the
+ * plain Marathon (`/marathon`) is the one with no genre.
  */
 
 const SEED_LENGTH = 10;
@@ -50,12 +52,17 @@ function dailyDone(data: SaveData, day: string): boolean {
 }
 
 /**
- * The free-play run to show today: one started today, after the daily run, from a link or
- * from the home page's genres.
+ * The free-play run to show today on the page of `genre` (none: the plain Marathon): one
+ * started today on that page, after the daily run, from a friend's link or from the home
+ * page's genres.
  */
-function marathonFreeRun(data: SaveData, day: string): MarathonFreeRun | undefined {
+function marathonFreeRun(
+  data: SaveData,
+  day: string,
+  genre: Genre | undefined,
+): MarathonFreeRun | undefined {
   const free = data.marathon.free;
-  if (!isValidFreeRun(free) || free.day !== day) {
+  if (!isValidFreeRun(free) || free.day !== day || free.genre !== genre) {
     return undefined;
   }
   return dailyDone(data, day) || free.shared === true || free.genre !== undefined
@@ -72,10 +79,13 @@ export type MarathonRun = {
   dailyDone: boolean;
 };
 
-/** The run the Marathon screen plays: today's free-play run if there is one, else the daily. */
-export function marathonRun(data: SaveData, day: string): MarathonRun | undefined {
+/**
+ * The run the Marathon screen plays on the page of `genre` (none: the plain Marathon): today's
+ * free-play run there if there is one, else the daily.
+ */
+export function marathonRun(data: SaveData, day: string, genre?: Genre): MarathonRun | undefined {
   const today = data.marathon.days[day];
-  const free = marathonFreeRun(data, day);
+  const free = marathonFreeRun(data, day, genre);
   const done = dailyDone(data, day);
   if (free && today) {
     return { state: free, daily: marathonHits(today), dailyDone: done };
@@ -121,8 +131,8 @@ export function startFreeMarathon(
 }
 
 /**
- * Start a run of a genre picked on the home page, unless one of that genre is already
- * going today (a reload, or back to the home page and in again): then carry on with it.
+ * On a genre's page, start a run of that genre, unless there is one today already (a reload,
+ * or back to the home page and in again): then carry on with it, or show how it ended.
  */
 export function startGenre(
   data: SaveData,
@@ -130,8 +140,8 @@ export function startGenre(
   genre: Genre | undefined,
   seed: string,
 ): SaveData {
-  const free = marathonFreeRun(data, day);
-  if (!genre || (free?.genre === genre && marathonCurrent(day, free))) {
+  const free = marathonFreeRun(data, day, genre);
+  if (!genre || free) {
     return data;
   }
   return startFreeMarathon(data, day, seed, genre);
@@ -166,15 +176,15 @@ function withFree(data: SaveData, free: MarathonFreeRun | undefined): SaveData {
   return free ? { ...data, marathon: { ...data.marathon, free } } : data;
 }
 
-/** Place the current song of the run on screen (free play or the daily). */
-export function placeMarathon(data: SaveData, day: string, slot: number): SaveData {
-  const free = marathonFreeRun(data, day);
+/** Place the current song of the run on the page of `genre` (free play or the daily). */
+export function placeMarathon(data: SaveData, day: string, slot: number, genre?: Genre): SaveData {
+  const free = marathonFreeRun(data, day, genre);
   return free ? withFree(data, placeInRun(day, free, slot)) : placeMarathonSong(data, day, slot);
 }
 
-/** Skip the current song of the run on screen (free play or the daily). */
-export function skipMarathon(data: SaveData, day: string): SaveData {
-  const free = marathonFreeRun(data, day);
+/** Skip the current song of the run on the page of `genre` (free play or the daily). */
+export function skipMarathon(data: SaveData, day: string, genre?: Genre): SaveData {
+  const free = marathonFreeRun(data, day, genre);
   return free ? withFree(data, skipInRun(day, free)) : skipMarathonSong(data, day);
 }
 
@@ -184,48 +194,37 @@ export function newFreeSeed(): string {
   return Array.from(bytes, (b) => (b % 36).toString(36)).join("");
 }
 
-/** The link that opens a free-play run for a friend: its seed, song languages and genre. */
+/** The address of a genre's page (`/marathon/metal`), where its runs are played. */
+export function genrePath(genre: Genre): string {
+  return `/marathon/${genre}`;
+}
+
+/**
+ * The link that opens a free-play run for a friend: its genre's page (or the plain Marathon),
+ * with its seed and song languages.
+ */
 export function challengePath(run: MarathonFreeRun): string {
   const params = new URLSearchParams({ run: run.seed });
   if (run.languages.length < LOCALES.length) {
     params.set("songs", run.languages.join(","));
   }
-  if (run.genre) {
-    params.set("genre", run.genre);
-  }
-  return `/marathon?${params.toString()}`;
-}
-
-/** The address of a genre run, as the home page links to it. */
-export function genrePath(genre: Genre): string {
-  return `/marathon?${new URLSearchParams({ genre }).toString()}`;
+  return `${run.genre ? genrePath(run.genre) : "/marathon"}?${params.toString()}`;
 }
 
 /**
- * Reads a challenge link's query string; undefined when there's none or anything in it is off.
- * The address is anyone's to write, so every part is checked against what Spindle itself
- * makes: the seed's exact format, only known song languages and a known genre. Nothing from
- * it is shown on the page; the seed only picks songs.
+ * Reads a challenge link's query string, on the page of `genre` (none: the plain Marathon);
+ * undefined when there's none or anything in it is off. The address is anyone's to write, so
+ * every part is checked against what Spindle itself makes: the seed's exact format and only
+ * known song languages (the genre comes from the page, which only exists for known genres).
+ * Nothing from it is shown on the page; the seed only picks songs.
  */
-export function parseChallenge(search: string): MarathonChallenge | undefined {
+export function parseChallenge(search: string, genre?: Genre): MarathonChallenge | undefined {
   const params = new URLSearchParams(search);
   const seed = params.get("run");
   const asked = params.get("songs")?.split(",") ?? [...LOCALES];
   const languages = LOCALES.filter((l) => asked.includes(l));
-  const genre = params.get("genre") ?? undefined;
-  if (!isValidSeed(seed) || languages.length !== asked.length || !optionalGenre(genre)) {
+  if (!isValidSeed(seed) || languages.length !== asked.length) {
     return undefined;
   }
   return genre ? { seed, languages, genre } : { seed, languages };
-}
-
-function optionalGenre(value: string | undefined): value is Genre | undefined {
-  return value === undefined || isGenre(value);
-}
-
-/** The genre a home page link asks for (`?genre=metal`), when it isn't a challenge link. */
-export function parseGenre(search: string): Genre | undefined {
-  const params = new URLSearchParams(search);
-  const genre = params.get("genre");
-  return !params.has("run") && isGenre(genre) ? genre : undefined;
 }
