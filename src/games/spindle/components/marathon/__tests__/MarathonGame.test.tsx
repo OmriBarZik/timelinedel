@@ -7,6 +7,7 @@ import { expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { MarathonGame } from "@/games/spindle/components/marathon/MarathonGame";
 import { marathonAnchorYearFor, marathonSongsFor } from "@/games/spindle/lib/catalog/daily";
+import type { Genre } from "@/games/spindle/lib/catalog/genres";
 import { getSong } from "@/games/spindle/lib/catalog/songs";
 import { marathonRun } from "@/games/spindle/lib/games/marathonFree";
 import { marathonCurrent, marathonLine } from "@/games/spindle/lib/games/marathonState";
@@ -29,9 +30,12 @@ function placeButton() {
   return screen.getByRole("button", { name: /^Place it: / });
 }
 
-/** Place the current song right or wrong, then let the record animation end. */
-async function place(right: boolean, container: HTMLElement) {
-  const { state } = marathonRun(savedData(), DAY)!;
+/**
+ * Place the current song right or wrong, then let the record animation end. `genre`: the
+ * genre's page the screen is on.
+ */
+async function place(right: boolean, container: HTMLElement, genre?: Genre) {
+  const { state } = marathonRun(savedData(), DAY, genre)!;
   const song = marathonCurrent(DAY, state)!;
   const line = marathonLine(state);
   // The record moves between gaps, and same-year songs share one stack with no gap inside.
@@ -197,17 +201,20 @@ it("opens a friend's challenge link: the same songs, from the seed alone", async
   expect(hearts()).toBe("3 of 3 hearts left");
 });
 
-it("opens a genre from the home page: only its songs, before the day's run", async () => {
-  window.history.replaceState(null, "", "/en/spindle/marathon?genre=jazz");
-  const { container } = renderIn("en", <MarathonGame />);
+it("plays a genre on its own page: only its songs, before the day's run", async () => {
+  window.history.replaceState(null, "", "/en/spindle/marathon/jazz");
+  const { container } = renderIn("en", <MarathonGame genre="jazz" />);
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Jazz");
   expect(container.textContent).toContain("Only Jazz songs, just for fun");
   expect(savedData().marathon.free).toMatchObject({ genre: "jazz", placements: [] });
-  expect(window.location.search).toBe("");
-  expect(trackedEvents()).toContainEqual(["genre_open", { genre: "jazz" }]);
+  // The address keeps the genre: it's the page.
+  expect(window.location.pathname).toBe("/en/spindle/marathon/jazz");
+  expect(trackedEvents().filter(([name]) => name === "genre_open")).toEqual([
+    ["genre_open", { genre: "jazz" }],
+  ]);
 
   for (const right of [true, false, false, false]) {
-    await place(right, container);
+    await place(right, container, "jazz");
   }
   const { placements } = savedData().marathon.free!;
   expect(placements.every((p) => getSong(p.songId)?.categories.includes("jazz"))).toBe(true);
@@ -219,23 +226,44 @@ it("opens a genre from the home page: only its songs, before the day's run", asy
   expect(savedData().marathon.free).toMatchObject({ genre: "jazz", placements: [] });
 });
 
-// A tap on a home page genre is a client-side navigation: the Marathon screen renders while
-// the address still shows the home page, and only Next's search params hold the genre.
-const METAL_LINK = new URLSearchParams({ genre: "metal" });
+it("keeps each genre's run on its page: the plain Marathon has no genre", async () => {
+  const metal = renderIn("en", <MarathonGame genre="metal" />);
+  await place(false, metal.container, "metal");
+  metal.unmount();
 
-it("opens a genre tapped on the home page, before the address changes", () => {
+  const plain = renderIn("en", <MarathonGame />);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Marathon");
+  expect(plain.container.textContent).toContain(
+    `Your line starts at ${marathonAnchorYearFor(DAY)}`,
+  );
+  expect(hearts()).toBe("3 of 3 hearts left");
+  plain.unmount();
+
+  // Back on the genre's page (a reload, or a link to it), its run carries on.
+  renderIn("en", <MarathonGame genre="metal" />);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Metal");
+  expect(hearts()).toBe("2 of 3 hearts left");
+});
+
+// After a client-side navigation the screen renders before Next updates the address, so a
+// friend's link is read from Next's search params, which already hold it.
+const FRIEND_LINK = new URLSearchParams({ run: "abc123xyz0" });
+
+it("opens a friend's genre run from Next's search params, before the address changes", () => {
   window.history.replaceState(null, "", "/en/spindle");
   renderIn(
     "en",
-    <SearchParamsContext.Provider value={METAL_LINK}>
-      <MarathonGame />
+    <SearchParamsContext.Provider value={FRIEND_LINK}>
+      <MarathonGame genre="metal" />
     </SearchParamsContext.Provider>,
   );
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Metal");
-  expect(savedData().marathon.free).toMatchObject({ genre: "metal", placements: [] });
-  // The day's run wasn't started in its place.
-  expect(savedData().marathon.days[DAY]!.placements).toEqual([]);
-  expect(trackedEvents()).toContainEqual(["genre_open", { genre: "metal" }]);
+  expect(savedData().marathon.free).toMatchObject({
+    genre: "metal",
+    seed: "abc123xyz0",
+    shared: true,
+  });
+  expect(trackedEvents()).toContainEqual(["challenge_open", { mode: "marathon" }]);
   // Next hasn't put the link in the address yet: there's nothing to drop from it.
   expect(window.location.pathname).toBe("/en/spindle");
 });

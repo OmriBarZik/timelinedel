@@ -13,6 +13,7 @@ import { SwipeLine } from "@/games/spindle/components/swipe/SwipeLine";
 import { useDropRecordFlight } from "@/games/spindle/hooks/game/recordFlight";
 import { useMarathonScreen } from "@/games/spindle/hooks/game/useMarathonScreen";
 import { useI18n } from "@/games/spindle/i18n/I18nProvider";
+import type { Genre } from "@/games/spindle/lib/catalog/genres";
 import {
   leaveFreeMarathon,
   marathonRun,
@@ -35,16 +36,18 @@ import { Announce } from "@/shared/components/game/Announce";
 /**
  * Marathon: place songs on one growing line for as long as you can. Each wrong
  * placement costs a heart; when the last one goes, the day's score is final. After that,
- * "Play again" starts free-play runs with their own songs, which don't count.
+ * "Play again" starts free-play runs with their own songs, which don't count. On a genre's
+ * page (`genre`), it plays that genre's runs instead, which also don't count.
  */
-export function MarathonGame() {
+export function MarathonGame({ genre }: { genre?: Genre }) {
   const { t } = useI18n();
-  const { day, data, update, player, slot, setSlot, live, swap, setSwap } = useMarathonScreen();
+  const { day, data, update, player, slot, setSlot, live, swap, setSwap } =
+    useMarathonScreen(genre);
   // A finished day has no Deck to land on, so let the home record fade away.
   useDropRecordFlight();
 
   // The screen always prepares today, so this is only a type guard.
-  const run = marathonRun(data, day);
+  const run = marathonRun(data, day, genre);
   if (!run) {
     return null;
   }
@@ -73,13 +76,12 @@ export function MarathonGame() {
     if (ends) {
       track("game_complete", { mode: "marathon", score: final, free_play: free });
     }
-    update((d) => placeMarathon(d, day, where));
+    update((d) => placeMarathon(d, day, where, genre));
     setSlot(null);
   };
 
   const playAgain = () => {
     const seed = newFreeSeed();
-    const genre = "genre" in state ? state.genre : undefined;
     update((d) => startFreeMarathon(d, day, seed, genre));
     setSlot(null);
     track("play_again", { mode: "marathon" });
@@ -93,7 +95,7 @@ export function MarathonGame() {
   };
 
   const skip = () => {
-    update((d) => skipMarathon(d, day));
+    update((d) => skipMarathon(d, day, genre));
     track("song_skip", { mode: "marathon" });
   };
 

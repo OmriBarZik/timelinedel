@@ -36,7 +36,7 @@ it.for(CASES)("a tap on the $name card opens that genre", async ({ lang, genre }
   const card = screen.getByRole("link", { name: MESSAGES[lang].genres.names[genre] });
   card.scrollIntoView({ block: "center", inline: "center" });
 
-  const href = `/${lang}/spindle/marathon?genre=${genre}`;
+  const href = `/${lang}/spindle/marathon/${genre}`;
   expect(card.getAttribute("href")).toBe(href);
 
   // Tap the middle of the card, and the record on it: the link there must be this one.
