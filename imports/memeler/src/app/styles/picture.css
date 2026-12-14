@@ -1,0 +1,315 @@
+/* ---------- The picture being placed (PictureFrame.tsx) and the home page's grins ---------- */
+
+/* The picture over the line. Its box keeps the picture's size while the image loads, so
+   nothing shifts; a shimmer shows until it arrives. */
+.picture-box {
+  position: relative;
+  width: var(--swipe-picture-width);
+  height: var(--swipe-picture-height);
+}
+
+.picture-button {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-picture);
+  transition: transform var(--duration-fast) ease;
+}
+
+.picture-button:hover:not(:disabled) {
+  transform: scale(1.03);
+}
+
+.picture-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity var(--duration-medium) ease;
+}
+
+.picture-img-on {
+  opacity: 1;
+}
+
+.picture-shimmer {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    var(--color-tertiary) 30%,
+    color-mix(in srgb, var(--color-ink) 25%, transparent) 50%,
+    var(--color-tertiary) 70%
+  );
+  background-size: 300% 100%;
+  animation: picture-shimmer var(--duration-loading) linear infinite;
+}
+
+@keyframes picture-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* A picture that couldn't load: a plain picture frame instead. */
+.picture-missing {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--text-4xl);
+  background: var(--color-tertiary);
+}
+
+/* The magnifier in the corner: tap the picture to see it full screen. */
+.picture-zoom-hint {
+  position: absolute;
+  inset-block-end: var(--spacing-50);
+  inset-inline-end: var(--spacing-50);
+  display: grid;
+  place-items: center;
+  width: var(--spacing-300);
+  height: var(--spacing-300);
+  border-radius: var(--radius-pill);
+  background: var(--color-scrim);
+  color: var(--color-on-scrim);
+  font-size: var(--text-xs);
+}
+
+/* A new picture eases in once the last one has flown off. */
+.picture-enter {
+  animation: picture-enter var(--duration-slow) ease-out both;
+}
+
+@keyframes picture-enter {
+  from {
+    transform: translateY(var(--spacing-200)) scale(0.92);
+    opacity: 0;
+  }
+}
+
+/* The full-screen picture and the meme's details (<dialog>). */
+.sheet {
+  width: min(100% - var(--spacing-400), var(--size-sheet));
+  max-height: calc(100dvh - var(--spacing-400));
+  margin: auto;
+  padding: 0;
+  border: var(--border-thin) solid var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  overflow: auto;
+}
+
+.sheet::backdrop {
+  background: var(--color-backdrop);
+}
+
+.sheet-zoom {
+  width: auto;
+  max-width: calc(100% - var(--spacing-400));
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+.sheet-zoom-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - var(--spacing-1200));
+  border-radius: var(--radius-control);
+  box-shadow: var(--shadow-picture);
+}
+
+.sheet-picture {
+  width: var(--spacing-1600);
+  aspect-ratio: 1;
+  flex: none;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  background: var(--color-tertiary);
+}
+
+/* Memeler's grin on each home sleeve: a dark face with two eyes and a wide smile, its rim
+   in the mode's colour and its features showing the page through. The top layer above
+   the smile's ring paints the face colour back over the ring's upper half, so only the
+   smile is left. */
+.grin {
+  border-radius: var(--radius-pill);
+  background:
+    radial-gradient(circle at 34% 36%, var(--color-grin-hole) 0 9%, transparent 9.5%),
+    radial-gradient(circle at 66% 36%, var(--color-grin-hole) 0 9%, transparent 9.5%),
+    linear-gradient(var(--color-grin) 0 52%, transparent 52%),
+    radial-gradient(
+      circle at 50% 50%,
+      transparent 0 22%,
+      var(--label) 22.5% 30%,
+      transparent 30.5%
+    ),
+    var(--color-grin);
+  box-shadow:
+    var(--shadow-picture),
+    inset 0 0 0 var(--border-heavy) var(--label);
+}
+
+.spin-slow {
+  animation: spin var(--duration-spin-slow) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* After a guess the picture glows green (right) or red (wrong), then flies off in the
+   reading direction (left to right in English, right to left in Hebrew), and the next
+   picture eases in (`.picture-enter`). */
+.picture-glow {
+  opacity: 0;
+}
+
+.picture-glow-good {
+  --glow: var(--color-success);
+}
+
+.picture-glow-bad {
+  --glow: var(--color-danger);
+}
+
+.picture-glow-good,
+.picture-glow-bad {
+  background: linear-gradient(
+    color-mix(in srgb, var(--glow) 15%, transparent),
+    color-mix(in srgb, var(--glow) 45%, transparent)
+  );
+  box-shadow:
+    0 0 0 var(--border-heavy) var(--glow),
+    0 0 var(--glow-large) color-mix(in srgb, var(--glow) 70%, transparent);
+}
+
+.picture-swap {
+  /* Longhands: the minifier turns a shorthand without a name into "none". */
+  animation-duration: var(--duration-swap);
+  animation-timing-function: ease-in-out;
+  animation-fill-mode: both;
+}
+
+/* Hebrew flies the other way. Separate keyframes rather than a CSS variable:
+   Safari can't run keyframes that use var() off the main thread, so they lag
+   on a busy or throttled CPU. */
+.picture-swap-last {
+  animation-name: picture-swap-last;
+  animation-duration: var(--duration-swap-last);
+}
+
+[dir="rtl"] .picture-swap-last {
+  animation-name: picture-swap-last-rtl;
+}
+
+.picture-swap-last .picture-glow {
+  animation: picture-glow-hold var(--duration-swap-last) ease-in-out both;
+}
+
+.picture-swap-flash {
+  animation-name: picture-flash;
+}
+
+.picture-swap-flash .picture-glow {
+  animation: picture-glow-flash var(--duration-swap) ease-in-out both;
+}
+
+@keyframes picture-swap-last {
+  0%,
+  60% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: translateX(130%) rotate(20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes picture-swap-last-rtl {
+  0%,
+  60% {
+    transform: none;
+    opacity: 1;
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    transform: translateX(-130%) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+/* Does nothing visible; it only times the end of the glow. */
+@keyframes picture-flash {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes picture-glow-hold {
+  0% {
+    opacity: 0;
+  }
+
+  12%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes picture-glow-flash {
+  0% {
+    opacity: 0;
+  }
+
+  15%,
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .picture-shimmer {
+    animation: none;
+  }
+
+  /* Keep the glow and the timing, but don't move the picture. */
+  /* [dir] so it also beats the Hebrew keyframes above. */
+  [dir] .picture-swap {
+    animation-name: picture-flash;
+  }
+
+  [dir] .picture-swap .picture-glow {
+    animation-name: picture-glow-flash;
+  }
+}
+
+/* The small grin beside "Memeler" in the header. */
+.mini-grin {
+  --label: var(--color-secondary);
+
+  display: inline-block;
+  width: var(--size-grin-mini);
+  height: var(--size-grin-mini);
+  box-shadow: inset 0 0 0 var(--border-thick) var(--label);
+}
