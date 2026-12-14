@@ -202,7 +202,10 @@
     transform: scale(0.98);
   }
 
+  /* Positioned, so the record's sheen (`.record::after`, inset 0) covers this record only.
+     Without it, every sheen stretched over the whole row and the last card took every tap. */
   .genre-record {
+    position: relative;
     width: var(--genre-record);
     height: var(--genre-record);
     border-radius: var(--radius-pill);

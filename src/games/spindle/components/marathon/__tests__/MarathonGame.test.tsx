@@ -1,6 +1,8 @@
 // Each move depends on the previous one, so the loops click one step at a time.
 /* oxlint-disable no-await-in-loop */
 import { act, fireEvent, screen } from "@testing-library/react";
+// Next's own context for the page's search params, which `useSearchParams` reads.
+import { SearchParamsContext } from "next/dist/shared/lib/hooks-client-context.shared-runtime";
 import { expect, it, vi } from "vitest";
 import { userEvent } from "vitest/browser";
 import { MarathonGame } from "@/games/spindle/components/marathon/MarathonGame";
@@ -215,6 +217,27 @@ it("opens a genre from the home page: only its songs, before the day's run", asy
   await userEvent.click(screen.getByRole("button", { name: "Play again" }));
   expect(hearts()).toBe("3 of 3 hearts left");
   expect(savedData().marathon.free).toMatchObject({ genre: "jazz", placements: [] });
+});
+
+// A tap on a home page genre is a client-side navigation: the Marathon screen renders while
+// the address still shows the home page, and only Next's search params hold the genre.
+const METAL_LINK = new URLSearchParams({ genre: "metal" });
+
+it("opens a genre tapped on the home page, before the address changes", () => {
+  window.history.replaceState(null, "", "/en/spindle");
+  renderIn(
+    "en",
+    <SearchParamsContext.Provider value={METAL_LINK}>
+      <MarathonGame />
+    </SearchParamsContext.Provider>,
+  );
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Metal");
+  expect(savedData().marathon.free).toMatchObject({ genre: "metal", placements: [] });
+  // The day's run wasn't started in its place.
+  expect(savedData().marathon.days[DAY]!.placements).toEqual([]);
+  expect(trackedEvents()).toContainEqual(["genre_open", { genre: "metal" }]);
+  // Next hasn't put the link in the address yet: there's nothing to drop from it.
+  expect(window.location.pathname).toBe("/en/spindle");
 });
 
 it("restores a run in progress", async () => {
