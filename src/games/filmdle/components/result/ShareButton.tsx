@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Announce } from "@/games/filmdle/components/game/Announce";
 import { useI18n } from "@/games/filmdle/i18n/I18nProvider";
 import { shareOrCopy } from "@/games/filmdle/lib/games/share";
 import { type GameMode, track } from "@/games/filmdle/lib/services/analytics";
+import { Announce } from "@/shared/components/game/Announce";
 
 export function ShareButton({
   text,

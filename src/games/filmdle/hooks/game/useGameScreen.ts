@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { dayKey } from "@/games/filmdle/lib/catalog/dates";
 import type { Film } from "@/games/filmdle/lib/catalog/films";
 import { createLiveSlot } from "@/games/filmdle/lib/line/liveSlot";
 import type { SaveData } from "@/games/filmdle/lib/save/saveData";
 import { type GameOpenEvent, track } from "@/games/filmdle/lib/services/analytics";
+import { dayKey } from "@/shared/lib/catalog/dates";
 import { useSave } from "./useSave";
 
 /**

@@ -1,10 +1,10 @@
 "use client";
 
-import { Hearts } from "@/games/memeler/components/marathon/Hearts";
 import { useI18n } from "@/games/memeler/i18n/I18nProvider";
 import type { Messages } from "@/games/memeler/i18n/messages";
 import { MARATHON_HEARTS } from "@/games/memeler/lib/games/marathonState";
 import type { MarathonDay, MarathonFreeRun } from "@/games/memeler/lib/save/saveData";
+import { Hearts } from "@/shared/components/marathon/Hearts";
 
 function intro(t: Messages, run: MarathonDay | MarathonFreeRun) {
   if (!("seed" in run)) {

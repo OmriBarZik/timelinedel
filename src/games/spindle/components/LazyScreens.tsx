@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { GameLoading } from "@/games/spindle/components/game/GameLoading";
-import { WeekStripLoading } from "@/games/spindle/components/home/WeekStripLoading";
+import { WeekStripLoading } from "@/shared/components/home/WeekStripLoading";
 
 const loadSort = () => import("@/games/spindle/components/sort/SortGame").then((m) => m.SortGame);
 const loadTimeline = () =>

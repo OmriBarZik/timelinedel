@@ -3,10 +3,10 @@
 import { clsx } from "clsx";
 import { Fragment, type PointerEvent, useSyncExternalStore } from "react";
 import { useI18n } from "@/games/memeler/i18n/I18nProvider";
-import { clamp } from "@/games/memeler/lib/line/clamp";
-import { directionSign } from "@/games/memeler/lib/line/directionSign";
 import type { LiveSlot } from "@/games/memeler/lib/line/liveSlot";
 import { type LineItem, slotLabel } from "@/games/memeler/lib/line/timeline";
+import { clamp } from "@/shared/lib/line/clamp";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /**
  * Earlier / Later, the overview bar of the whole line, and the screen-reader label.

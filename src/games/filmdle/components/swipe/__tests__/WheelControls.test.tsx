@@ -9,9 +9,9 @@ import {
   posterGap,
   wheelOn,
 } from "@/games/filmdle/test/input/posterControls";
-import { mouseWheel } from "@/games/filmdle/test/input/realMouse";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { mouseWheel } from "@/shared/test/input/realMouse";
 
 setupGameTests();
 

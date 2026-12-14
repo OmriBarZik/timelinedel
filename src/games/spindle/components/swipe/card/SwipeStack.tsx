@@ -4,9 +4,9 @@ import { clsx } from "clsx";
 import { useState } from "react";
 import { SwipeCard } from "@/games/spindle/components/swipe/card/SwipeCard";
 import { SwipeCardFace } from "@/games/spindle/components/swipe/card/SwipeCardFace";
-import { SwipeRailSpot } from "@/games/spindle/components/swipe/SwipeRailSpot";
 import { useI18n } from "@/games/spindle/i18n/I18nProvider";
 import type { LineItem } from "@/games/spindle/lib/line/timeline";
+import { SwipeRailSpot } from "@/shared/components/swipe/SwipeRailSpot";
 
 /** How far behind the front card a card sits, for its offset (deeper ones share the last). */
 function behind(depth: number): string {

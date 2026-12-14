@@ -9,13 +9,13 @@ import { marathonRun } from "@/games/filmdle/lib/games/marathonFree";
 import { marathonCurrent, marathonLine } from "@/games/filmdle/lib/games/marathonState";
 import { gapToSlot, slotToGap, stackSizes } from "@/games/filmdle/lib/line/stacks";
 import { correctSlot, isSlotCorrect } from "@/games/filmdle/lib/line/timeline";
-import { expectAccessible } from "@/games/filmdle/test/expectAccessible";
-import { trackedEvents } from "@/games/filmdle/test/fakes/fakeAnalytics";
-import { fakeClipboard } from "@/games/filmdle/test/fakes/fakeClipboard";
 import { movePosterTo, seePoster } from "@/games/filmdle/test/input/posterControls";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { savedData } from "@/games/filmdle/test/savedData";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
+import { fakeClipboard } from "@/shared/test/fakes/fakeClipboard";
 
 setupGameTests();
 

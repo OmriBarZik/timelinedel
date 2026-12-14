@@ -1,6 +1,6 @@
 import { type Locale, LOCALES } from "@/shared/i18n/config";
+import { hashString, mulberry32, seededShuffle } from "@/shared/lib/catalog/random";
 import { type Film, filmLanguage, FILMS } from "./films";
-import { hashString, mulberry32, seededShuffle } from "./random";
 
 export const DAILY_SIZE = 5;
 

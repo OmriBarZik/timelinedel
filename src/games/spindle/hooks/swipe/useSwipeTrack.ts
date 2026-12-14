@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { canAnimate } from "@/games/spindle/lib/display/motion";
-import { clamp } from "@/games/spindle/lib/line/clamp";
-import { directionSign } from "@/games/spindle/lib/line/directionSign";
 import type { LiveSlot } from "@/games/spindle/lib/line/liveSlot";
+import { clamp } from "@/shared/lib/line/clamp";
+import { directionSign } from "@/shared/lib/line/directionSign";
 import { centreGap, useSwipePitch } from "./useSwipePitch";
 
 /**

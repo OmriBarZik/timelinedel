@@ -12,10 +12,10 @@ import { useSwipeTrack } from "@/games/spindle/hooks/swipe/useSwipeTrack";
 import { useSwipeWheel } from "@/games/spindle/hooks/swipe/useSwipeWheel";
 import { useI18n } from "@/games/spindle/i18n/I18nProvider";
 import { canAnimate } from "@/games/spindle/lib/display/motion";
-import { directionSign } from "@/games/spindle/lib/line/directionSign";
 import type { LiveSlot } from "@/games/spindle/lib/line/liveSlot";
 import { stackFront } from "@/games/spindle/lib/line/stacks";
 import type { LineItem } from "@/games/spindle/lib/line/timeline";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /**
  * The line as a sideways strip of cards hanging off a time rail, each with its

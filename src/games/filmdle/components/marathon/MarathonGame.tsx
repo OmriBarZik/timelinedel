@@ -3,7 +3,6 @@
 import type { ReactNode } from "react";
 import { DailyFeedbackBox } from "@/games/filmdle/components/daily/DailyFeedbackBox";
 import { FilmDetails } from "@/games/filmdle/components/film/FilmDetails";
-import { Announce } from "@/games/filmdle/components/game/Announce";
 import { KeyHints } from "@/games/filmdle/components/game/KeyHints";
 import { PlaceButton } from "@/games/filmdle/components/game/PlaceButton";
 import { ScreenMain } from "@/games/filmdle/components/game/ScreenMain";
@@ -30,6 +29,7 @@ import {
 } from "@/games/filmdle/lib/games/marathonState";
 import { recordSlot } from "@/games/filmdle/lib/line/timeline";
 import { track } from "@/games/filmdle/lib/services/analytics";
+import { Announce } from "@/shared/components/game/Announce";
 
 /**
  * Marathon: place film posters on one growing line for as long as you can. Each wrong

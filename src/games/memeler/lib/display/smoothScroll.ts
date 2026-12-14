@@ -1,6 +1,6 @@
 "use client";
 
-import { clamp } from "@/games/memeler/lib/line/clamp";
+import { clamp } from "@/shared/lib/line/clamp";
 import { canAnimate } from "./motion";
 
 const SCROLL_KEYS = ["wheel", "touchstart", "keydown"] as const;

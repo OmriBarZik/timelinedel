@@ -12,9 +12,9 @@ import {
   posterGap,
   tapAt,
 } from "@/games/filmdle/test/input/posterControls";
-import { mouseDrag } from "@/games/filmdle/test/input/realMouse";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { mouseDrag } from "@/shared/test/input/realMouse";
 
 // The line is as wide as a phone here (390px), so one gap-to-gap step is `PITCH`.
 setupGameTests();

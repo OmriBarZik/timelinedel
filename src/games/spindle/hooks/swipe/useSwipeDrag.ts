@@ -3,8 +3,8 @@
 import { type MouseEvent, type PointerEvent, type RefObject, useRef } from "react";
 import { centreGap } from "@/games/spindle/hooks/swipe/useSwipePitch";
 import { canAnimate } from "@/games/spindle/lib/display/motion";
-import { clamp } from "@/games/spindle/lib/line/clamp";
-import { directionSign } from "@/games/spindle/lib/line/directionSign";
+import { clamp } from "@/shared/lib/line/clamp";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /** How far (px) a mouse moves before a press becomes a drag rather than a click. */
 const DRAG_START = 5;

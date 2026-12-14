@@ -9,13 +9,13 @@ import { marathonRun } from "@/games/memeler/lib/games/marathonFree";
 import { marathonCurrent, marathonLine } from "@/games/memeler/lib/games/marathonState";
 import { gapToSlot, slotToGap, stackSizes } from "@/games/memeler/lib/line/stacks";
 import { correctSlot, isSlotCorrect } from "@/games/memeler/lib/line/timeline";
-import { expectAccessible } from "@/games/memeler/test/expectAccessible";
-import { trackedEvents } from "@/games/memeler/test/fakes/fakeAnalytics";
-import { fakeClipboard } from "@/games/memeler/test/fakes/fakeClipboard";
 import { movePictureTo, seePicture } from "@/games/memeler/test/input/pictureControls";
 import { renderIn } from "@/games/memeler/test/renderIn";
 import { savedData } from "@/games/memeler/test/savedData";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
+import { fakeClipboard } from "@/shared/test/fakes/fakeClipboard";
 
 setupGameTests();
 

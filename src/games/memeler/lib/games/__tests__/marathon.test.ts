@@ -4,7 +4,6 @@ import {
   marathonMemesFor,
   dailyMemesFor,
 } from "@/games/memeler/lib/catalog/daily";
-import { addDays } from "@/games/memeler/lib/catalog/dates";
 import {
   ensureMarathonDay,
   MARATHON_HEARTS,
@@ -18,6 +17,7 @@ import {
 import { correctSlot, isSlotCorrect } from "@/games/memeler/lib/line/timeline";
 import type { SaveData } from "@/games/memeler/lib/save/saveData";
 import { emptySave } from "@/games/memeler/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 

@@ -8,14 +8,14 @@ import { MESSAGES } from "@/games/filmdle/i18n/messages";
 import { anchorYearFor, dailyFilmsFor } from "@/games/filmdle/lib/catalog/daily";
 import { getFilm } from "@/games/filmdle/lib/catalog/films";
 import { correctSlot, slotLabel } from "@/games/filmdle/lib/line/timeline";
-import { expectAccessible } from "@/games/filmdle/test/expectAccessible";
-import { trackedEvents } from "@/games/filmdle/test/fakes/fakeAnalytics";
-import { fakeClipboard } from "@/games/filmdle/test/fakes/fakeClipboard";
 import { wikipediaRequests } from "@/games/filmdle/test/fakes/fakeWikipedia";
 import { movePosterTo, seePoster, posterGap } from "@/games/filmdle/test/input/posterControls";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { savedData } from "@/games/filmdle/test/savedData";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
+import { fakeClipboard } from "@/shared/test/fakes/fakeClipboard";
 
 setupGameTests();
 

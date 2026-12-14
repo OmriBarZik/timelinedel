@@ -2,12 +2,12 @@ import "@/app/globals.css";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
 import { closeFilmDetails } from "@/games/filmdle/lib/display/filmDetails";
-import { installFakeAnalytics } from "@/games/filmdle/test/fakes/fakeAnalytics";
 import { installFakePosters } from "@/games/filmdle/test/fakes/fakePosters";
 import {
   installFakeWikipedia,
   removeFakeWikipedia,
 } from "@/games/filmdle/test/fakes/fakeWikipedia";
+import { installFakeAnalytics } from "@/shared/test/fakes/fakeAnalytics";
 
 /** Fix "today" and start every test with an empty save, local posters and a fresh GA. */
 export function setupGameTests(now = "2026-11-01T10:00:00") {

@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { clamp } from "@/games/memeler/lib/line/clamp";
 import type { LiveSlot } from "@/games/memeler/lib/line/liveSlot";
 import {
   gapToSlot,
@@ -12,6 +11,7 @@ import {
   stackSizes,
 } from "@/games/memeler/lib/line/stacks";
 import type { LineItem } from "@/games/memeler/lib/line/timeline";
+import { clamp } from "@/shared/lib/line/clamp";
 
 /**
  * The line as the strip shows it: memes from the same year stacked (`stacks.ts`). The

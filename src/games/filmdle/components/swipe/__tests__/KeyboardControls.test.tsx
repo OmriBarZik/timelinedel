@@ -5,7 +5,6 @@ import { DailyGame } from "@/games/filmdle/components/daily/DailyGame";
 import { KeyHints } from "@/games/filmdle/components/game/KeyHints";
 import { MarathonGame } from "@/games/filmdle/components/marathon/MarathonGame";
 import { MESSAGES } from "@/games/filmdle/i18n/messages";
-import { trackedEvents } from "@/games/filmdle/test/fakes/fakeAnalytics";
 import {
   lineTrack,
   placeWithEnter,
@@ -16,6 +15,7 @@ import { renderIn } from "@/games/filmdle/test/renderIn";
 import { savedData } from "@/games/filmdle/test/savedData";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
 import type { Locale } from "@/shared/i18n/config";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
 
 // Arrow keys, Home and End are covered in DailyGame.test.tsx.
 setupGameTests();

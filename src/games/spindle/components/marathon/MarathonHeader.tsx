@@ -1,10 +1,10 @@
 "use client";
 
-import { Hearts } from "@/games/spindle/components/marathon/Hearts";
 import { useI18n } from "@/games/spindle/i18n/I18nProvider";
 import type { Messages } from "@/games/spindle/i18n/messages";
 import { MARATHON_HEARTS } from "@/games/spindle/lib/games/marathonState";
 import type { MarathonDay, MarathonFreeRun } from "@/games/spindle/lib/save/saveData";
+import { Hearts } from "@/shared/components/marathon/Hearts";
 
 function intro(t: Messages, run: MarathonDay | MarathonFreeRun) {
   if (!("seed" in run)) {

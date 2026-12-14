@@ -3,8 +3,8 @@
 import { type MouseEvent, type PointerEvent, type RefObject, useRef } from "react";
 import { centreGap } from "@/games/memeler/hooks/swipe/useSwipePitch";
 import { canAnimate } from "@/games/memeler/lib/display/motion";
-import { clamp } from "@/games/memeler/lib/line/clamp";
-import { directionSign } from "@/games/memeler/lib/line/directionSign";
+import { clamp } from "@/shared/lib/line/clamp";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /** How far (px) a mouse moves before a press becomes a drag rather than a click. */
 const DRAG_START = 5;

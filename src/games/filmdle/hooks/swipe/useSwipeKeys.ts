@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent } from "react";
-import { directionSign } from "@/games/filmdle/lib/line/directionSign";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /**
  * Arrow keys move the poster from anywhere on the page, not just with the line

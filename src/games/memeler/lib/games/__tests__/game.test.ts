@@ -1,7 +1,6 @@
 import { expect, it } from "vitest";
 import { MESSAGES } from "@/games/memeler/i18n/messages";
 import { anchorYearFor, marathonMemesFor, dailyMemesFor } from "@/games/memeler/lib/catalog/daily";
-import { addDays } from "@/games/memeler/lib/catalog/dates";
 import { getMeme, MEMES } from "@/games/memeler/lib/catalog/memes";
 import {
   ensureDailyDay,
@@ -13,6 +12,7 @@ import { ensureMarathonDay, marathonCurrent } from "@/games/memeler/lib/games/ma
 import { correctSlot, isSlotCorrect, slotLabel } from "@/games/memeler/lib/line/timeline";
 import type { SaveData } from "@/games/memeler/lib/save/saveData";
 import { emptySave } from "@/games/memeler/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 

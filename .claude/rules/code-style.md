@@ -31,7 +31,7 @@ if (done) {
 ## Files
 
 - One component per file (`react/no-multi-comp`). Keep component files short: move logic to pure
-  functions in `src/lib` and effects to hooks in `src/hooks`.
+  functions in a `lib/` folder and effects to hooks in a `hooks/` folder (in the game, or in `src/shared`).
 - Name a file after what it holds. No `helpers`, `utils`, `common`, `shared`, `misc` or `index`
   (`timelinedel/specific-file-name`).
 - No barrel files or re-exports: import from the file that defines the thing (`timelinedel/no-barrel`).
@@ -48,12 +48,12 @@ feature, not by kind:
 
 ```text
 // NEVER
-src/components/SortGame.tsx, SortHeader.tsx, MarathonGame.tsx, Hearts.tsx, SwipeLine.tsx, …
+src/games/spindle/components/SortGame.tsx, SortHeader.tsx, MarathonGame.tsx, Hearts.tsx, SwipeLine.tsx, …
 
 // ALWAYS
-src/components/sort/SortGame.tsx, sort/SortHeader.tsx
-src/components/marathon/MarathonGame.tsx, marathon/Hearts.tsx
-src/components/swipe/SwipeLine.tsx, swipe/card/SwipeCard.tsx
+src/games/spindle/components/sort/SortGame.tsx, sort/SortHeader.tsx
+src/games/spindle/components/marathon/MarathonGame.tsx, marathon/Hearts.tsx
+src/games/spindle/components/swipe/SwipeLine.tsx, swipe/card/SwipeCard.tsx
 ```
 
 - A screen and the components only it uses share one folder (`sort/`, `marathon/`, `timeline/`,

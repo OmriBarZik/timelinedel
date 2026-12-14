@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { GameLoading } from "@/games/filmdle/components/game/GameLoading";
-import { WeekStripLoading } from "@/games/filmdle/components/home/WeekStripLoading";
+import { WeekStripLoading } from "@/shared/components/home/WeekStripLoading";
 
 const loadDaily = () =>
   import("@/games/filmdle/components/daily/DailyGame").then((m) => m.DailyGame);

@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { canAnimate } from "@/games/filmdle/lib/display/motion";
-import { clamp } from "@/games/filmdle/lib/line/clamp";
-import { directionSign } from "@/games/filmdle/lib/line/directionSign";
 import type { LiveSlot } from "@/games/filmdle/lib/line/liveSlot";
+import { clamp } from "@/shared/lib/line/clamp";
+import { directionSign } from "@/shared/lib/line/directionSign";
 import { centreGap, useSwipePitch } from "./useSwipePitch";
 
 /**

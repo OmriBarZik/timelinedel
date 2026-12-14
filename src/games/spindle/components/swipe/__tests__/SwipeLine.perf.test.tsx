@@ -6,9 +6,9 @@ import { PITCH } from "@/games/spindle/hooks/swipe/useSwipePitch";
 import { marathonAnchorYearFor, marathonSongsFor } from "@/games/spindle/lib/catalog/daily";
 import { correctSlot } from "@/games/spindle/lib/line/timeline";
 import { emptySave, writeSave } from "@/games/spindle/lib/save/storage";
-import { setCpuThrottling } from "@/games/spindle/test/input/cpuThrottling";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { setCpuThrottling } from "@/shared/test/input/cpuThrottling";
 
 const DAY = "2026-11-01";
 const SONGS_ON_LINE = 40;

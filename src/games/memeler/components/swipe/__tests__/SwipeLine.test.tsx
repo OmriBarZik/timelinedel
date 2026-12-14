@@ -7,9 +7,9 @@ import { PITCH } from "@/games/memeler/hooks/swipe/useSwipePitch";
 import { MEMES } from "@/games/memeler/lib/catalog/memes";
 import { createLiveSlot } from "@/games/memeler/lib/line/liveSlot";
 import type { LineItem } from "@/games/memeler/lib/line/timeline";
-import { expectAccessible } from "@/games/memeler/test/expectAccessible";
 import { renderIn } from "@/games/memeler/test/renderIn";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

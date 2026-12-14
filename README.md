@@ -1,92 +1,65 @@
-# Spindle 🎶
+# Timelinedel
 
-A daily music game: **guess-the-year meets daily puzzle**. Listen to songs with no
-title, thumbnail, or comments visible, and work out when they were released.
+Three daily timeline games under one roof. Each one gives you something with no date on it and
+asks you to place it on a timeline by the year it came out:
 
-## Game modes
+| Game | You place | How you see it |
+| --- | --- | --- |
+| 🎶 **Spindle** | Songs | Heard through a hidden YouTube player: no title, no thumbnail |
+| 🎬 **Filmdle** | Films | The poster and nothing else (posters from Wikimedia) |
+| 🐸 **Memeler** | Memes | The picture (hot-linked from Know Your Meme) |
 
-### 🎚️ Daily Five
-Five songs, same for everyone each day, played **one at a time**. The line starts with a
-single year card (e.g. *1980*). Place the first song *before* or *after* it, then the next
-song into one of the gaps, and so on. Each right placement scores a 🟩; a wrong one is shown
-in red and moved to its real spot so the line stays accurate. Perfect days build a streak.
-
-### ❤️ Marathon
-Once a day, as many songs as you can. The line starts with a single year card, and songs
-keep coming one at a time, each placed into one of the gaps. A wrong placement costs one of
-your **three hearts** (and the song moves to its real spot). When the last heart is gone,
-your score for the day is how many songs you placed right. Same songs for everyone.
-
-Songs with the same year as a neighbour count as correct on either side.
-
-Progress is stored in the browser (`localStorage`) — no accounts, no backend. A new day
-starts at the player's local midnight.
-
-## How audio works
-
-Spindle hosts no audio. Each song is a YouTube video played through the
-[YouTube IFrame Player API](https://developers.google.com/youtube/iframe_api_reference)
-(`youtube-nocookie.com`, no controls, no related videos). The iframe sits **underneath an
-opaque vinyl record**, so the player never sees the title, channel, thumbnail, or
-comments — playback is driven entirely by Spindle's own play/pause/restart buttons. After
-answering, each song gets a "watch" link to YouTube.
+Every game has a **Daily Five** (five picks, the same for everyone each day) and a **Marathon**
+(keep placing until you've lost three hearts, then play again with free play or a friend's
+challenge link). Spindle also has genre runs. The site is in English and Hebrew, works on phones
+and desktops, and keeps progress in the browser (`localStorage`): no accounts, no backend.
 
 ## Development
 
 ```bash
 pnpm install
-pnpm dev              # http://localhost:3000
-pnpm test             # unit + component tests (vitest, Testing Library, axe)
-pnpm lint             # oxlint (React, type-aware TypeScript, accessibility, Next.js rules)
-pnpm format           # oxfmt
+pnpm dev                # http://localhost:3000
+pnpm test               # unit + component tests (vitest, Testing Library, axe)
+pnpm lint               # oxlint; pnpm lint:css for stylelint
+pnpm format             # oxfmt
 pnpm typecheck
-pnpm check            # everything CI runs except the build
+pnpm check              # everything CI runs except the build
 pnpm build
-pnpm validate-songs   # check every video still exists and allows embedding
+pnpm validate-songs     # Spindle: every video still exists and allows embedding
+pnpm validate-posters   # Filmdle: every poster and Wikipedia page
+pnpm validate-pictures  # Memeler: every meme picture
 ```
 
-Built with Next.js (App Router), React, TypeScript 7 and Tailwind CSS. Linted with oxlint and
-formatted with oxfmt.
+Built with Next.js (App Router), React, TypeScript 7 and Tailwind CSS.
 
 ### Project layout
 
 | Path | What |
 | --- | --- |
-| `src/data/songs.json` | The song catalog |
-| `src/lib/catalog/` | The catalog and deterministic daily song selection (seeded by date) |
-| `src/lib/games/`, `src/lib/save/` | Every game's state transitions, and the save format |
-| `src/lib/line/` | Slot / placement rules |
-| `src/lib/services/player.ts` | The one hidden YouTube player |
-| `src/components/` | One folder per screen (`sort/` for Daily Five, `marathon/`, `settings/`, `home/`) and per shared part (`deck/` for the turntable, `swipe/` for the line) |
+| `src/app/[lang]/` | The home page, and each game's pages under `spindle/`, `filmdle/` and `memeler/` |
+| `src/hub/` | The home page's parts |
+| `src/shared/` | What every game uses: languages, game paths, design tokens, shared components and helpers |
+| `src/games/<game>/` | One game: its components, hooks, logic, messages, catalog (`data/`) and styles |
+| `docs/games/` | Each game's notes: modes, save format, catalog rules ([Spindle](docs/games/spindle.md), [Filmdle](docs/games/filmdle.md), [Memeler](docs/games/memeler.md)) |
 
-Folders hold at most 7 files each (enforced by lint): group new files into feature folders.
+The three games used to be separate repositories
+([spindle](https://github.com/OmriBarZik/spindle), [Filmdle](https://github.com/OmriBarZik/Filmdle)
+and memeler); their full histories are merged into this one. Agent and contributor notes are in
+[CLAUDE.md](CLAUDE.md).
 
-## Adding songs
+## Adding to a catalog
 
-Add an entry to `src/data/songs.json`:
+Each game's catalog is a JSON file in `src/games/<game>/data/` (`songs.json`, `films.json`,
+`memes.json`); its notes in `docs/games/` say what an entry needs. Daily picks are derived from
+the catalog, so **changing a catalog changes future (and past) puzzles**: add entries rather
+than reorder or remove them, and avoid doing it mid-day.
 
-```json
-{ "artist": "a-ha", "title": "Take On Me", "year": 1985, "youtubeId": "djV11Xbc914" }
-```
+## Deploying
 
-- `youtubeId` is the `v=` part of the YouTube URL. Prefer the artist's official upload.
-- `year` is the original release year of the song (not the video or a remaster).
-- Optional `"start": 12` skips a long intro (seconds).
-- For Hebrew songs, add `"titleHe"` and `"artistHe"` (Hebrew script). Hebrew pages show
-  those; English pages show the transliterated `title` and `artist`.
-- Run `pnpm validate-songs` — videos with embedding disabled won't play.
-
-Daily picks are derived from the catalog, so **changing the catalog changes future (and
-past) puzzles**. Adding songs is fine; avoid editing on a day people are mid-puzzle.
-
-## Deploying to Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import this GitHub repository.
-2. Keep the defaults (framework: Next.js, build: `next build`). No environment variables
-   are needed.
-3. Deploy. Every push to `main` redeploys automatically; pull requests get preview URLs.
+One Vercel project builds the whole site from `main` (framework: Next.js, no environment
+variables). Pull requests get preview URLs.
 
 ## License
 
-[MIT](./LICENSE). Songs and videos belong to their respective rights holders and are
-streamed from YouTube.
+[MIT](./LICENSE). Songs, films, posters and memes belong to their rights holders: songs stream
+from YouTube, posters and film details come from Wikipedia, and memes from Know Your Meme.

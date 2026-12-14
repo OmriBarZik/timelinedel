@@ -12,10 +12,10 @@ import { useSwipeTrack } from "@/games/filmdle/hooks/swipe/useSwipeTrack";
 import { useSwipeWheel } from "@/games/filmdle/hooks/swipe/useSwipeWheel";
 import { useI18n } from "@/games/filmdle/i18n/I18nProvider";
 import { canAnimate } from "@/games/filmdle/lib/display/motion";
-import { directionSign } from "@/games/filmdle/lib/line/directionSign";
 import type { LiveSlot } from "@/games/filmdle/lib/line/liveSlot";
 import { stackFront } from "@/games/filmdle/lib/line/stacks";
 import type { LineItem } from "@/games/filmdle/lib/line/timeline";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /**
  * The line as a sideways strip of cards hanging off a time rail, each with its

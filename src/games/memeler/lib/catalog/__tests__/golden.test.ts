@@ -5,8 +5,8 @@ import {
   marathonMemesFor,
   dailyMemesFor,
 } from "@/games/memeler/lib/catalog/daily";
-import { addDays } from "@/games/memeler/lib/catalog/dates";
-import { hashString, mulberry32, seededShuffle } from "@/games/memeler/lib/catalog/random";
+import { addDays } from "@/shared/lib/catalog/dates";
+import { hashString, mulberry32, seededShuffle } from "@/shared/lib/catalog/random";
 
 /**
  * Locks every player's past and future puzzles. If this snapshot changes, the seed

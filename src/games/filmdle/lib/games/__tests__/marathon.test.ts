@@ -4,7 +4,6 @@ import {
   marathonFilmsFor,
   dailyFilmsFor,
 } from "@/games/filmdle/lib/catalog/daily";
-import { addDays } from "@/games/filmdle/lib/catalog/dates";
 import {
   ensureMarathonDay,
   MARATHON_HEARTS,
@@ -18,6 +17,7 @@ import {
 import { correctSlot, isSlotCorrect } from "@/games/filmdle/lib/line/timeline";
 import type { SaveData } from "@/games/filmdle/lib/save/saveData";
 import { emptySave, setFilmLanguage } from "@/games/filmdle/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 

@@ -1,10 +1,10 @@
 "use client";
 
-import { Hearts } from "@/games/filmdle/components/marathon/Hearts";
 import { useI18n } from "@/games/filmdle/i18n/I18nProvider";
 import type { Messages } from "@/games/filmdle/i18n/messages";
 import { MARATHON_HEARTS } from "@/games/filmdle/lib/games/marathonState";
 import type { MarathonDay, MarathonFreeRun } from "@/games/filmdle/lib/save/saveData";
+import { Hearts } from "@/shared/components/marathon/Hearts";
 
 function intro(t: Messages, run: MarathonDay | MarathonFreeRun) {
   if (!("seed" in run)) {

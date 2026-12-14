@@ -2,10 +2,10 @@ import { screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { Settings } from "@/games/spindle/components/settings/Settings";
-import { expectAccessible } from "@/games/spindle/test/expectAccessible";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { savedData } from "@/games/spindle/test/savedData";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

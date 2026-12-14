@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { clamp } from "@/games/spindle/lib/line/clamp";
 import type { LiveSlot } from "@/games/spindle/lib/line/liveSlot";
 import {
   gapToSlot,
@@ -12,6 +11,7 @@ import {
   stackSizes,
 } from "@/games/spindle/lib/line/stacks";
 import type { LineItem } from "@/games/spindle/lib/line/timeline";
+import { clamp } from "@/shared/lib/line/clamp";
 
 /**
  * The line as the strip shows it: songs from the same year stacked (`stacks.ts`). The

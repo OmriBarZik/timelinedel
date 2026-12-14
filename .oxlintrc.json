@@ -199,6 +199,27 @@
       }
     },
     {
+      // Layers inside src/shared, as in a game: lib knows nothing about React screens.
+      "files": ["src/shared/lib/**", "src/shared/i18n/**", "src/shared/site/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["@/app/*", "@/games/*", "@/hub/*"],
+                "message": "Shared code is for every game and the home page: it must not depend on one of them."
+              },
+              {
+                "group": ["@/shared/components/*", "@/shared/test/*"],
+                "message": "lib and i18n must not depend on app, components or hooks."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       // Each game stands alone: it uses src/shared, never another game.
       "files": ["src/games/spindle/**"],
       "rules": {
@@ -384,7 +405,7 @@
       }
     },
     {
-      "files": ["**/__tests__/**", "src/games/*/test/**"],
+      "files": ["**/__tests__/**", "src/games/*/test/**", "src/shared/test/**"],
       "rules": {
         // A describe block is as long as what it covers.
         "max-lines-per-function": "off",

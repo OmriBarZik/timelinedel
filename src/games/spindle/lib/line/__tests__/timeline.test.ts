@@ -1,6 +1,5 @@
 import { expect, it } from "vitest";
 import { sortSongsFor, timelineSongFor } from "@/games/spindle/lib/catalog/daily";
-import { addDays } from "@/games/spindle/lib/catalog/dates";
 import { getSong } from "@/games/spindle/lib/catalog/songs";
 import {
   ensureTimelineDay,
@@ -10,6 +9,7 @@ import {
 import { correctSlot, isSlotCorrect, songCount } from "@/games/spindle/lib/line/timeline";
 import type { SaveData } from "@/games/spindle/lib/save/saveData";
 import { emptySave, setSongLanguage } from "@/games/spindle/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 // Daily Timeline is a hidden page now (see CLAUDE.md), but its rules still hold.
 

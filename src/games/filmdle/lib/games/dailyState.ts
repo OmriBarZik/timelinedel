@@ -1,5 +1,4 @@
 import { anchorYearFor, dailyFilmsFor } from "@/games/filmdle/lib/catalog/daily";
-import { addDays } from "@/games/filmdle/lib/catalog/dates";
 import { getFilm } from "@/games/filmdle/lib/catalog/films";
 import { correctSlot, isSlotCorrect, type LineItem } from "@/games/filmdle/lib/line/timeline";
 import type {
@@ -11,6 +10,7 @@ import type {
 } from "@/games/filmdle/lib/save/saveData";
 import type { GameOpenEvent } from "@/games/filmdle/lib/services/analytics";
 import { type Locale, LOCALES } from "@/shared/i18n/config";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 function sameLanguages(a: readonly Locale[], b: readonly Locale[]): boolean {
   return a.length === b.length && a.every((l) => b.includes(l));

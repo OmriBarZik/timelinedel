@@ -4,7 +4,6 @@ import {
   marathonFreeFilmsFor,
   marathonFilmsFor,
 } from "@/games/filmdle/lib/catalog/daily";
-import { addDays } from "@/games/filmdle/lib/catalog/dates";
 import {
   challengePath,
   leaveFreeMarathon,
@@ -25,6 +24,7 @@ import {
 import { correctSlot, isSlotCorrect } from "@/games/filmdle/lib/line/timeline";
 import type { MarathonFreeRun, SaveData } from "@/games/filmdle/lib/save/saveData";
 import { emptySave } from "@/games/filmdle/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 const SEED = "abc123xyz0";

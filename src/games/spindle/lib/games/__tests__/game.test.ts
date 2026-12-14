@@ -1,7 +1,6 @@
 import { expect, it } from "vitest";
 import { MESSAGES } from "@/games/spindle/i18n/messages";
 import { anchorYearFor, marathonSongsFor, sortSongsFor } from "@/games/spindle/lib/catalog/daily";
-import { addDays } from "@/games/spindle/lib/catalog/dates";
 import { getSong, SONGS } from "@/games/spindle/lib/catalog/songs";
 import { ensureMarathonDay, marathonCurrent } from "@/games/spindle/lib/games/marathonState";
 import {
@@ -13,6 +12,7 @@ import {
 import { correctSlot, isSlotCorrect, slotLabel } from "@/games/spindle/lib/line/timeline";
 import type { SaveData } from "@/games/spindle/lib/save/saveData";
 import { emptySave, setSongLanguage } from "@/games/spindle/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 

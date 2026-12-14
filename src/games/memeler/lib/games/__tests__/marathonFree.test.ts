@@ -4,7 +4,6 @@ import {
   marathonFreeMemesFor,
   marathonMemesFor,
 } from "@/games/memeler/lib/catalog/daily";
-import { addDays } from "@/games/memeler/lib/catalog/dates";
 import {
   challengePath,
   leaveFreeMarathon,
@@ -25,6 +24,7 @@ import {
 import { correctSlot, isSlotCorrect } from "@/games/memeler/lib/line/timeline";
 import type { MarathonFreeRun, SaveData } from "@/games/memeler/lib/save/saveData";
 import { emptySave } from "@/games/memeler/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 const SEED = "abc123xyz0";

@@ -1,4 +1,4 @@
-import { addDays } from "@/games/filmdle/lib/catalog/dates";
+import { addDays } from "@/shared/lib/catalog/dates";
 import type { SaveData } from "./saveData";
 
 /** Days in the home page's "This week" strip. */

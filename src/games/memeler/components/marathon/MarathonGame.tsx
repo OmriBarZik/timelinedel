@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { DailyFeedbackBox } from "@/games/memeler/components/daily/DailyFeedbackBox";
-import { Announce } from "@/games/memeler/components/game/Announce";
 import { KeyHints } from "@/games/memeler/components/game/KeyHints";
 import { PlaceButton } from "@/games/memeler/components/game/PlaceButton";
 import { ScreenMain } from "@/games/memeler/components/game/ScreenMain";
@@ -30,6 +29,7 @@ import {
 } from "@/games/memeler/lib/games/marathonState";
 import { recordSlot } from "@/games/memeler/lib/line/timeline";
 import { track } from "@/games/memeler/lib/services/analytics";
+import { Announce } from "@/shared/components/game/Announce";
 
 /**
  * Marathon: place meme pictures on one growing line for as long as you can. Each wrong

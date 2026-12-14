@@ -1,6 +1,6 @@
 import { type Locale, LOCALES } from "@/shared/i18n/config";
+import { hashString, mulberry32, seededShuffle } from "@/shared/lib/catalog/random";
 import type { Genre } from "./genres";
-import { hashString, mulberry32, seededShuffle } from "./random";
 import { type Song, songLanguage, SONGS } from "./songs";
 
 export const SORT_SIZE = 5;

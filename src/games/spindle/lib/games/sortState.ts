@@ -1,5 +1,4 @@
 import { anchorYearFor, sortSongsFor } from "@/games/spindle/lib/catalog/daily";
-import { addDays } from "@/games/spindle/lib/catalog/dates";
 import { getSong } from "@/games/spindle/lib/catalog/songs";
 import { correctSlot, isSlotCorrect, type LineItem } from "@/games/spindle/lib/line/timeline";
 import type {
@@ -11,6 +10,7 @@ import type {
 } from "@/games/spindle/lib/save/saveData";
 import type { GameOpenEvent } from "@/games/spindle/lib/services/analytics";
 import { type Locale, LOCALES } from "@/shared/i18n/config";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 function sameLanguages(a: readonly Locale[], b: readonly Locale[]): boolean {
   return a.length === b.length && a.every((l) => b.includes(l));

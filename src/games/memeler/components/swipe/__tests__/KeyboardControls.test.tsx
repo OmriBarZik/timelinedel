@@ -5,7 +5,6 @@ import { DailyGame } from "@/games/memeler/components/daily/DailyGame";
 import { KeyHints } from "@/games/memeler/components/game/KeyHints";
 import { MarathonGame } from "@/games/memeler/components/marathon/MarathonGame";
 import { MESSAGES } from "@/games/memeler/i18n/messages";
-import { trackedEvents } from "@/games/memeler/test/fakes/fakeAnalytics";
 import {
   lineTrack,
   placeWithEnter,
@@ -16,6 +15,7 @@ import { renderIn } from "@/games/memeler/test/renderIn";
 import { savedData } from "@/games/memeler/test/savedData";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
 import type { Locale } from "@/shared/i18n/config";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
 
 // Arrow keys, Home and End are covered in DailyGame.test.tsx.
 setupGameTests();

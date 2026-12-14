@@ -10,7 +10,7 @@
 
 ## Avoid mocks
 
-Run the real code, and fake only the outside world, as small recording fakes in `src/test/`
+Run the real code, and fake only the outside world, as small recording fakes in the game's `test/` folder (`src/games/<game>/test/`, or `src/shared/test/` when every game uses it)
 (`fakeYouTube`, `fakeAnalytics`, `fakeClipboard`). Assert on what the player would see or on what
 the fake recorded.
 
@@ -21,7 +21,7 @@ the fake recorded.
 ## Real input
 
 Click and type with `userEvent` from `vitest/browser`. For what it can't do (dragging with the
-mouse, turning the wheel), use `mouseDrag` and `mouseWheel` from `src/test/input/realMouse.ts`, which drive
+mouse, turning the wheel), use `mouseDrag` and `mouseWheel` from `src/shared/test/input/realMouse.ts`, which drive
 Playwright's real mouse, so the browser makes the pointer events. Synthetic `PointerEvent`s are fine
 for a tap or click that doesn't move (`tapAt` in `recordControls.ts`).
 
@@ -53,9 +53,9 @@ it.for(items)("does something with $name", (item) => {
 
 `pnpm test` runs four Vitest projects (`vitest.config.mts`):
 
-- `unit`: logic, in Node (`src/lib/**/*.test.ts` and `src/i18n/**/*.test.ts`).
+- `unit`: logic, in Node (`src/**/{lib,i18n,site}/**/*.test.ts`).
 - `lint-rules`: runs oxlint on samples to prove the rules in `lint/timelinedel-rules.mjs` still work.
-- `browser`: components, in Chromium (`src/components/**/*.test.tsx`).
+- `browser`: components, in Chromium (`src/**/components/**/*.test.tsx`).
 - `performance`: swiping on a slowed-down CPU (`*.perf.test.tsx`). It runs last and alone.
   **Don't run it on a remote or cloud machine**: they're too noisy, so it fails even on `main`.
   There, use `pnpm vitest run --project '!performance-*'` and leave this check to CI.

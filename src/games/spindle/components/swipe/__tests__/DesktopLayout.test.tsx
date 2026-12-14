@@ -3,7 +3,6 @@ import { expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { SortGame } from "@/games/spindle/components/sort/SortGame";
 import { PITCH } from "@/games/spindle/hooks/swipe/useSwipePitch";
-import { expectAccessible } from "@/games/spindle/test/expectAccessible";
 import {
   gapUnderRecord,
   lineTrack,
@@ -15,6 +14,7 @@ import {
 } from "@/games/spindle/test/input/recordControls";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

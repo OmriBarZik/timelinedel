@@ -1,7 +1,7 @@
 "use client";
 
 import { type RefObject, useEffect, useEffectEvent, useRef } from "react";
-import { directionSign } from "@/games/filmdle/lib/line/directionSign";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /** Wheel travel (px) that moves the poster one gap, and the pause after each move. */
 const WHEEL_STEP = 40;

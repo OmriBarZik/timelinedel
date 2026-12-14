@@ -1,7 +1,6 @@
 import { expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { SortGame } from "@/games/spindle/components/sort/SortGame";
-import { mouseWheel } from "@/games/spindle/test/input/realMouse";
 import {
   lineTrack,
   placeWithEnter,
@@ -12,6 +11,7 @@ import {
 } from "@/games/spindle/test/input/recordControls";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { mouseWheel } from "@/shared/test/input/realMouse";
 
 setupGameTests();
 

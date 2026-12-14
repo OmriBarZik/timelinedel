@@ -1,5 +1,4 @@
 import { timelineAnchorYearFor, timelineSongFor } from "@/games/spindle/lib/catalog/daily";
-import { addDays } from "@/games/spindle/lib/catalog/dates";
 import { getSong, type Song, songLanguage } from "@/games/spindle/lib/catalog/songs";
 import {
   anchorCard,
@@ -12,6 +11,7 @@ import {
 } from "@/games/spindle/lib/line/timeline";
 import type { SaveData, TimelineState, TimelineToday } from "@/games/spindle/lib/save/saveData";
 import type { GameOpenEvent } from "@/games/spindle/lib/services/analytics";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 /** Whether the run shown in `timeline` is still alive going into `day`. */
 function runContinues(timeline: TimelineState, day: string): boolean {

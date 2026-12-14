@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { clamp } from "@/games/filmdle/lib/line/clamp";
 import type { LiveSlot } from "@/games/filmdle/lib/line/liveSlot";
 import {
   gapToSlot,
@@ -12,6 +11,7 @@ import {
   stackSizes,
 } from "@/games/filmdle/lib/line/stacks";
 import type { LineItem } from "@/games/filmdle/lib/line/timeline";
+import { clamp } from "@/shared/lib/line/clamp";
 
 /**
  * The line as the strip shows it: films from the same year stacked (`stacks.ts`). The

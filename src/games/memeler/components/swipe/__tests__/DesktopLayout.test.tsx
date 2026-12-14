@@ -3,7 +3,6 @@ import { expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { DailyGame } from "@/games/memeler/components/daily/DailyGame";
 import { PITCH } from "@/games/memeler/hooks/swipe/useSwipePitch";
-import { expectAccessible } from "@/games/memeler/test/expectAccessible";
 import {
   gapUnderPicture,
   lineTrack,
@@ -15,6 +14,7 @@ import {
 } from "@/games/memeler/test/input/pictureControls";
 import { renderIn } from "@/games/memeler/test/renderIn";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

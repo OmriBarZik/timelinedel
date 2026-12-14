@@ -1,3 +1,6 @@
+> Spindle's original README, kept for its game rules and catalog notes. Development and deploying
+> are in the root README.
+
 # Spindle 🎶
 
 A daily music game: **guess-the-year meets daily puzzle**. Listen to songs with no
@@ -31,39 +34,10 @@ opaque vinyl record**, so the player never sees the title, channel, thumbnail, o
 comments — playback is driven entirely by Spindle's own play/pause/restart buttons. After
 answering, each song gets a "watch" link to YouTube.
 
-## Development
-
-```bash
-pnpm install
-pnpm dev              # http://localhost:3000
-pnpm test             # unit + component tests (vitest, Testing Library, axe)
-pnpm lint             # oxlint (React, type-aware TypeScript, accessibility, Next.js rules)
-pnpm format           # oxfmt
-pnpm typecheck
-pnpm check            # everything CI runs except the build
-pnpm build
-pnpm validate-songs   # check every video still exists and allows embedding
-```
-
-Built with Next.js (App Router), React, TypeScript 7 and Tailwind CSS. Linted with oxlint and
-formatted with oxfmt.
-
-### Project layout
-
-| Path | What |
-| --- | --- |
-| `src/data/songs.json` | The song catalog |
-| `src/lib/catalog/` | The catalog and deterministic daily song selection (seeded by date) |
-| `src/lib/games/`, `src/lib/save/` | Every game's state transitions, and the save format |
-| `src/lib/line/` | Slot / placement rules |
-| `src/lib/services/player.ts` | The one hidden YouTube player |
-| `src/components/` | One folder per screen (`sort/` for Daily Five, `marathon/`, `settings/`, `home/`) and per shared part (`deck/` for the turntable, `swipe/` for the line) |
-
-Folders hold at most 7 files each (enforced by lint): group new files into feature folders.
 
 ## Adding songs
 
-Add an entry to `src/data/songs.json`:
+Add an entry to `src/games/spindle/data/songs.json`:
 
 ```json
 { "artist": "a-ha", "title": "Take On Me", "year": 1985, "youtubeId": "djV11Xbc914" }
@@ -79,12 +53,6 @@ Add an entry to `src/data/songs.json`:
 Daily picks are derived from the catalog, so **changing the catalog changes future (and
 past) puzzles**. Adding songs is fine; avoid editing on a day people are mid-puzzle.
 
-## Deploying to Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import this GitHub repository.
-2. Keep the defaults (framework: Next.js, build: `next build`). No environment variables
-   are needed.
-3. Deploy. Every push to `main` redeploys automatically; pull requests get preview URLs.
 
 ## License
 

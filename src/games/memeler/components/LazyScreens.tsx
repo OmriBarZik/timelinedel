@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { GameLoading } from "@/games/memeler/components/game/GameLoading";
-import { WeekStripLoading } from "@/games/memeler/components/home/WeekStripLoading";
+import { WeekStripLoading } from "@/shared/components/home/WeekStripLoading";
 
 const loadDaily = () =>
   import("@/games/memeler/components/daily/DailyGame").then((m) => m.DailyGame);

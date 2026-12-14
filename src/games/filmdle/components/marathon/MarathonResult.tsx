@@ -1,13 +1,13 @@
 "use client";
 
-import { ResultCard } from "@/games/filmdle/components/result/ResultCard";
 import { ShareButton } from "@/games/filmdle/components/result/ShareButton";
-import { Stats } from "@/games/filmdle/components/result/Stats";
 import { useI18n } from "@/games/filmdle/i18n/I18nProvider";
 import type { Messages } from "@/games/filmdle/i18n/messages";
 import type { MarathonRun } from "@/games/filmdle/lib/games/marathonFree";
 import { marathonShareText } from "@/games/filmdle/lib/games/share";
 import type { MarathonStats } from "@/games/filmdle/lib/save/saveData";
+import { ResultCard } from "@/shared/components/result/ResultCard";
+import { Stats } from "@/shared/components/result/Stats";
 
 function statItems(
   t: Messages,

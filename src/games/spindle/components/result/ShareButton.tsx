@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Announce } from "@/games/spindle/components/game/Announce";
 import { useI18n } from "@/games/spindle/i18n/I18nProvider";
 import { shareOrCopy } from "@/games/spindle/lib/games/share";
 import { type GameMode, track } from "@/games/spindle/lib/services/analytics";
+import { Announce } from "@/shared/components/game/Announce";
 
 export function ShareButton({
   text,

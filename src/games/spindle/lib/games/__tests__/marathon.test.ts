@@ -4,7 +4,6 @@ import {
   marathonSongsFor,
   sortSongsFor,
 } from "@/games/spindle/lib/catalog/daily";
-import { addDays } from "@/games/spindle/lib/catalog/dates";
 import {
   ensureMarathonDay,
   MARATHON_HEARTS,
@@ -18,6 +17,7 @@ import {
 import { correctSlot, isSlotCorrect } from "@/games/spindle/lib/line/timeline";
 import type { SaveData } from "@/games/spindle/lib/save/saveData";
 import { emptySave, setSongLanguage } from "@/games/spindle/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 

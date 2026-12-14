@@ -7,9 +7,9 @@ import { PITCH } from "@/games/filmdle/hooks/swipe/useSwipePitch";
 import { FILMS } from "@/games/filmdle/lib/catalog/films";
 import { createLiveSlot } from "@/games/filmdle/lib/line/liveSlot";
 import type { LineItem } from "@/games/filmdle/lib/line/timeline";
-import { expectAccessible } from "@/games/filmdle/test/expectAccessible";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

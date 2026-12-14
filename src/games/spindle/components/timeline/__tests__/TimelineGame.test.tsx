@@ -5,14 +5,14 @@ import { TimelineGame } from "@/games/spindle/components/timeline/TimelineGame";
 import { MESSAGES } from "@/games/spindle/i18n/messages";
 import { getSong } from "@/games/spindle/lib/catalog/songs";
 import { correctSlot, isSlotCorrect, slotLabel } from "@/games/spindle/lib/line/timeline";
-import { expectAccessible } from "@/games/spindle/test/expectAccessible";
-import { trackedEvents } from "@/games/spindle/test/fakes/fakeAnalytics";
-import { fakeClipboard } from "@/games/spindle/test/fakes/fakeClipboard";
 import { fakeYouTube } from "@/games/spindle/test/fakes/fakeYouTube";
 import { moveRecordTo, playSong } from "@/games/spindle/test/input/recordControls";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { savedData } from "@/games/spindle/test/savedData";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
+import { fakeClipboard } from "@/shared/test/fakes/fakeClipboard";
 
 setupGameTests();
 

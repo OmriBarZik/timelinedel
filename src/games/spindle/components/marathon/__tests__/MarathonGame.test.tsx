@@ -10,14 +10,14 @@ import { marathonRun } from "@/games/spindle/lib/games/marathonFree";
 import { marathonCurrent, marathonLine } from "@/games/spindle/lib/games/marathonState";
 import { gapToSlot, slotToGap, stackSizes } from "@/games/spindle/lib/line/stacks";
 import { correctSlot, isSlotCorrect } from "@/games/spindle/lib/line/timeline";
-import { expectAccessible } from "@/games/spindle/test/expectAccessible";
-import { trackedEvents } from "@/games/spindle/test/fakes/fakeAnalytics";
-import { fakeClipboard } from "@/games/spindle/test/fakes/fakeClipboard";
 import { fakeYouTube } from "@/games/spindle/test/fakes/fakeYouTube";
 import { moveRecordTo, playSong } from "@/games/spindle/test/input/recordControls";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { savedData } from "@/games/spindle/test/savedData";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
+import { fakeClipboard } from "@/shared/test/fakes/fakeClipboard";
 
 setupGameTests();
 

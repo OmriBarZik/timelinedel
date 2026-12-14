@@ -5,7 +5,6 @@ import { DailyFeedback } from "@/games/memeler/components/daily/DailyFeedback";
 import { DailyFeedbackBox } from "@/games/memeler/components/daily/DailyFeedbackBox";
 import { DailyHeader } from "@/games/memeler/components/daily/DailyHeader";
 import { DailyResult } from "@/games/memeler/components/daily/DailyResult";
-import { Announce } from "@/games/memeler/components/game/Announce";
 import { KeyHints } from "@/games/memeler/components/game/KeyHints";
 import { PlaceButton } from "@/games/memeler/components/game/PlaceButton";
 import { ScreenMain } from "@/games/memeler/components/game/ScreenMain";
@@ -24,6 +23,7 @@ import {
 } from "@/games/memeler/lib/games/dailyState";
 import { isSlotCorrect, recordSlot } from "@/games/memeler/lib/line/timeline";
 import { track } from "@/games/memeler/lib/services/analytics";
+import { Announce } from "@/shared/components/game/Announce";
 
 function dailyScoreText(t: Messages, hits: number, total: number) {
   return hits === total ? t.daily.perfect : t.daily.score(hits, total);

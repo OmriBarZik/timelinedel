@@ -6,7 +6,6 @@ import { DailyFeedbackBox } from "@/games/filmdle/components/daily/DailyFeedback
 import { DailyHeader } from "@/games/filmdle/components/daily/DailyHeader";
 import { DailyResult } from "@/games/filmdle/components/daily/DailyResult";
 import { FilmDetails } from "@/games/filmdle/components/film/FilmDetails";
-import { Announce } from "@/games/filmdle/components/game/Announce";
 import { KeyHints } from "@/games/filmdle/components/game/KeyHints";
 import { PlaceButton } from "@/games/filmdle/components/game/PlaceButton";
 import { ScreenMain } from "@/games/filmdle/components/game/ScreenMain";
@@ -24,6 +23,7 @@ import {
 } from "@/games/filmdle/lib/games/dailyState";
 import { isSlotCorrect, recordSlot } from "@/games/filmdle/lib/line/timeline";
 import { track } from "@/games/filmdle/lib/services/analytics";
+import { Announce } from "@/shared/components/game/Announce";
 
 function dailyScoreText(t: Messages, hits: number, total: number) {
   return hits === total ? t.daily.perfect : t.daily.score(hits, total);

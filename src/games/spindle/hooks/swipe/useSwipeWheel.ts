@@ -1,7 +1,7 @@
 "use client";
 
 import { type RefObject, useEffect, useEffectEvent, useRef } from "react";
-import { directionSign } from "@/games/spindle/lib/line/directionSign";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /** Wheel travel (px) that moves the record one gap, and the pause after each move. */
 const WHEEL_STEP = 40;

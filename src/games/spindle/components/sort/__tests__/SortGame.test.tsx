@@ -9,14 +9,14 @@ import { anchorYearFor, sortSongsFor } from "@/games/spindle/lib/catalog/daily";
 import { getSong } from "@/games/spindle/lib/catalog/songs";
 import { correctSlot, slotLabel } from "@/games/spindle/lib/line/timeline";
 import { holdPlayer } from "@/games/spindle/lib/services/player";
-import { expectAccessible } from "@/games/spindle/test/expectAccessible";
-import { trackedEvents } from "@/games/spindle/test/fakes/fakeAnalytics";
-import { fakeClipboard } from "@/games/spindle/test/fakes/fakeClipboard";
 import { fakeYouTube } from "@/games/spindle/test/fakes/fakeYouTube";
 import { moveRecordTo, playSong, recordGap } from "@/games/spindle/test/input/recordControls";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { savedData } from "@/games/spindle/test/savedData";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
+import { fakeClipboard } from "@/shared/test/fakes/fakeClipboard";
 
 setupGameTests();
 

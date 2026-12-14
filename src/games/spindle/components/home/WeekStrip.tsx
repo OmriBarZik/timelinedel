@@ -3,9 +3,9 @@
 import { clsx } from "clsx";
 import { useState } from "react";
 import { useI18n } from "@/games/spindle/i18n/I18nProvider";
-import { dayKey } from "@/games/spindle/lib/catalog/dates";
 import { loadSave } from "@/games/spindle/lib/save/storage";
 import { dayDate, weekDays } from "@/games/spindle/lib/save/week";
+import { dayKey } from "@/shared/lib/catalog/dates";
 
 /**
  * The home page's "This week": one bar per day, lit when the player played that day.

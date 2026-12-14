@@ -1,3 +1,6 @@
+> Memeler's original README, kept for its game rules and catalog notes. Development and deploying
+> are in the root README.
+
 # Memeler 🐸
 
 A daily meme game: **guess-the-year meets daily puzzle**. You see a meme (an image or a GIF)
@@ -37,43 +40,15 @@ at the player's local midnight. The site is fully bilingual (English and Hebrew)
 
 ## Where the memes come from
 
-Memeler hosts no images. Each meme in [`src/data/memes.json`](src/data/memes.json) was looked
+Memeler hosts no images. Each meme in [`src/games/memeler/data/memes.json`](src/games/memeler/data/memes.json) was looked
 up on [Know Your Meme](https://knowyourmeme.com): its year (the page's "Year"), its picture
 (hot-linked from Know Your Meme's CDN, `i.kym-cdn.com`; a GIF for memes that move) and a short
 summary, with a link back to the page. Images belong to their rights holders.
 
-## Development
-
-```bash
-pnpm install
-pnpm dev                # http://localhost:3000
-pnpm test               # unit + component tests (vitest, Testing Library, axe)
-pnpm lint               # oxlint (React, type-aware TypeScript, accessibility, Next.js rules)
-pnpm format             # oxfmt
-pnpm typecheck
-pnpm check              # everything CI runs except the build
-pnpm build
-pnpm validate-pictures  # check every meme picture and Know Your Meme page still exists
-```
-
-Built with Next.js (App Router), React, TypeScript 7 and Tailwind CSS. Linted with oxlint and
-formatted with oxfmt.
-
-### Project layout
-
-| Path | What |
-| --- | --- |
-| `src/data/memes.json` | The meme catalog |
-| `src/lib/catalog/` | The catalog and deterministic daily meme selection (seeded by date) |
-| `src/lib/games/`, `src/lib/save/` | Every game's state transitions, and the save format |
-| `src/lib/line/` | Slot / placement rules |
-| `src/components/` | One folder per screen (`daily/`, `marathon/`, `home/`) and per shared part (`picture/` for the meme being placed, `meme/` for the full-screen meme and details, `swipe/` for the line) |
-
-Folders hold at most 7 files each (enforced by lint): group new files into feature folders.
 
 ## Adding memes
 
-Add an entry to `src/data/memes.json` (one meme per line):
+Add an entry to `src/games/memeler/data/memes.json` (one meme per line):
 
 ```json
 {"id":"doge","title":"Doge","year":2010,"kym":"doge","picture":"https://i.kym-cdn.com/entries/icons/original/000/013/564/doge.jpg","about":"Doge is a slang term for \"dog\" that is primarily associated with pictures of Shiba Inus…"}
@@ -89,12 +64,6 @@ Add an entry to `src/data/memes.json` (one meme per line):
 Daily picks are derived from the catalog, so **changing the catalog changes future (and
 past) puzzles**. Adding memes is fine; avoid editing on a day people are mid-puzzle.
 
-## Deploying to Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import this GitHub repository.
-2. Keep the defaults (framework: Next.js, build: `next build`). No environment variables
-   are needed.
-3. Deploy. Every push to `main` redeploys automatically; pull requests get preview URLs.
 
 ## License
 

@@ -3,7 +3,6 @@ import { expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { DailyGame } from "@/games/filmdle/components/daily/DailyGame";
 import { PITCH } from "@/games/filmdle/hooks/swipe/useSwipePitch";
-import { expectAccessible } from "@/games/filmdle/test/expectAccessible";
 import {
   gapUnderPoster,
   lineTrack,
@@ -15,6 +14,7 @@ import {
 } from "@/games/filmdle/test/input/posterControls";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

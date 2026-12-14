@@ -1,13 +1,13 @@
 "use client";
 
-import { ResultCard } from "@/games/memeler/components/result/ResultCard";
 import { ShareButton } from "@/games/memeler/components/result/ShareButton";
-import { Stats } from "@/games/memeler/components/result/Stats";
 import { useI18n } from "@/games/memeler/i18n/I18nProvider";
 import type { Messages } from "@/games/memeler/i18n/messages";
 import type { MarathonRun } from "@/games/memeler/lib/games/marathonFree";
 import { marathonShareText } from "@/games/memeler/lib/games/share";
 import type { MarathonStats } from "@/games/memeler/lib/save/saveData";
+import { ResultCard } from "@/shared/components/result/ResultCard";
+import { Stats } from "@/shared/components/result/Stats";
 
 function statItems(
   t: Messages,

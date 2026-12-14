@@ -1,3 +1,6 @@
+> Filmdle's original README, kept for its game rules and catalog notes. Development and deploying
+> are in the root README.
+
 # Filmdle 🎬
 
 A daily movie game: **guess-the-year meets daily puzzle**. You see a film's poster and
@@ -38,44 +41,16 @@ players choose International and/or Israeli films in the settings.
 
 ## Where the posters come from
 
-Filmdle hosts no images. Each film in [`src/data/films.json`](src/data/films.json) points at
+Filmdle hosts no images. Each film in [`src/games/filmdle/data/films.json`](src/games/filmdle/data/films.json) points at
 its theatrical poster on Wikimedia (`upload.wikimedia.org`), the one shown in the film's
 English Wikipedia infobox, and at its Wikipedia pages. The details sheet fetches the
 summary from Wikipedia's public REST API when a player opens it. Posters belong to their
 rights holders.
 
-## Development
-
-```bash
-pnpm install
-pnpm dev                # http://localhost:3000
-pnpm test               # unit + component tests (vitest, Testing Library, axe)
-pnpm lint               # oxlint (React, type-aware TypeScript, accessibility, Next.js rules)
-pnpm format             # oxfmt
-pnpm typecheck
-pnpm check              # everything CI runs except the build
-pnpm build
-pnpm validate-posters   # check every poster and Wikipedia page still exists
-```
-
-Built with Next.js (App Router), React, TypeScript 7 and Tailwind CSS. Linted with oxlint and
-formatted with oxfmt.
-
-### Project layout
-
-| Path | What |
-| --- | --- |
-| `src/data/films.json` | The film catalog |
-| `src/lib/catalog/` | The catalog and deterministic daily film selection (seeded by date) |
-| `src/lib/games/`, `src/lib/save/` | Every game's state transitions, and the save format |
-| `src/lib/line/` | Slot / placement rules |
-| `src/components/` | One folder per screen (`daily/`, `marathon/`, `settings/`, `home/`) and per shared part (`poster/` for the poster being placed, `film/` for the full-screen poster and details, `swipe/` for the line) |
-
-Folders hold at most 7 files each (enforced by lint): group new files into feature folders.
 
 ## Adding films
 
-Add an entry to `src/data/films.json` (one film per line):
+Add an entry to `src/games/filmdle/data/films.json` (one film per line):
 
 ```json
 {"id":"jaws","title":"Jaws","titleHe":"מלתעות","year":1975,"wiki":"Jaws_(film)","wikiHe":"מלתעות_(סרט)","poster":"https://upload.wikimedia.org/wikipedia/en/e/eb/JAWS_Movie_poster.jpg"}
@@ -92,12 +67,6 @@ Add an entry to `src/data/films.json` (one film per line):
 Daily picks are derived from the catalog, so **changing the catalog changes future (and
 past) puzzles**. Adding films is fine; avoid editing on a day people are mid-puzzle.
 
-## Deploying to Vercel
-
-1. Go to [vercel.com/new](https://vercel.com/new) and import this GitHub repository.
-2. Keep the defaults (framework: Next.js, build: `next build`). No environment variables
-   are needed.
-3. Deploy. Every push to `main` redeploys automatically; pull requests get preview URLs.
 
 ## License
 

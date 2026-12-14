@@ -6,9 +6,9 @@ import { PITCH } from "@/games/memeler/hooks/swipe/useSwipePitch";
 import { marathonAnchorYearFor, marathonMemesFor } from "@/games/memeler/lib/catalog/daily";
 import { correctSlot } from "@/games/memeler/lib/line/timeline";
 import { emptySave, writeSave } from "@/games/memeler/lib/save/storage";
-import { setCpuThrottling } from "@/games/memeler/test/input/cpuThrottling";
 import { renderIn } from "@/games/memeler/test/renderIn";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
+import { setCpuThrottling } from "@/shared/test/input/cpuThrottling";
 
 const DAY = "2026-11-01";
 const MEMES_ON_LINE = 40;

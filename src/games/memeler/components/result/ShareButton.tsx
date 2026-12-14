@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { Announce } from "@/games/memeler/components/game/Announce";
 import { useI18n } from "@/games/memeler/i18n/I18nProvider";
 import { shareOrCopy } from "@/games/memeler/lib/games/share";
 import { type GameMode, track } from "@/games/memeler/lib/services/analytics";
+import { Announce } from "@/shared/components/game/Announce";
 
 export function ShareButton({
   text,

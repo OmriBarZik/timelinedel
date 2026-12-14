@@ -5,9 +5,9 @@ import {
   marathonFilmsFor,
   dailyFilmsFor,
 } from "@/games/filmdle/lib/catalog/daily";
-import { addDays } from "@/games/filmdle/lib/catalog/dates";
-import { hashString, mulberry32, seededShuffle } from "@/games/filmdle/lib/catalog/random";
 import type { Locale } from "@/shared/i18n/config";
+import { addDays } from "@/shared/lib/catalog/dates";
+import { hashString, mulberry32, seededShuffle } from "@/shared/lib/catalog/random";
 
 /**
  * Locks every player's past and future puzzles. If this snapshot changes, the seed

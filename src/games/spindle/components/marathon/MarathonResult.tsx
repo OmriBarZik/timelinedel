@@ -1,13 +1,13 @@
 "use client";
 
-import { ResultCard } from "@/games/spindle/components/result/ResultCard";
 import { ShareButton } from "@/games/spindle/components/result/ShareButton";
-import { Stats } from "@/games/spindle/components/result/Stats";
 import { useI18n } from "@/games/spindle/i18n/I18nProvider";
 import type { Messages } from "@/games/spindle/i18n/messages";
 import type { MarathonRun } from "@/games/spindle/lib/games/marathonFree";
 import { marathonShareText } from "@/games/spindle/lib/games/share";
 import type { MarathonStats } from "@/games/spindle/lib/save/saveData";
+import { ResultCard } from "@/shared/components/result/ResultCard";
+import { Stats } from "@/shared/components/result/Stats";
 
 function statItems(
   t: Messages,

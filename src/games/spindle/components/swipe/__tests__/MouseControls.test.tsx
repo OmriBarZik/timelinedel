@@ -3,7 +3,6 @@ import { expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { SortGame } from "@/games/spindle/components/sort/SortGame";
 import { PITCH } from "@/games/spindle/hooks/swipe/useSwipePitch";
-import { mouseDrag } from "@/games/spindle/test/input/realMouse";
 import {
   gapUnderRecord,
   lineTrack,
@@ -15,6 +14,7 @@ import {
 } from "@/games/spindle/test/input/recordControls";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { mouseDrag } from "@/shared/test/input/realMouse";
 
 // The line is as wide as a phone here (390px), so one gap-to-gap step is `PITCH`.
 setupGameTests();

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent } from "react";
-import { directionSign } from "@/games/spindle/lib/line/directionSign";
+import { directionSign } from "@/shared/lib/line/directionSign";
 
 /**
  * Arrow keys move the record from anywhere on the page, not just with the line

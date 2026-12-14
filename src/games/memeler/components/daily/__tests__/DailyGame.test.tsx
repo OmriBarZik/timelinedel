@@ -8,13 +8,13 @@ import { MESSAGES } from "@/games/memeler/i18n/messages";
 import { anchorYearFor, dailyMemesFor } from "@/games/memeler/lib/catalog/daily";
 import { getMeme } from "@/games/memeler/lib/catalog/memes";
 import { correctSlot, slotLabel } from "@/games/memeler/lib/line/timeline";
-import { expectAccessible } from "@/games/memeler/test/expectAccessible";
-import { trackedEvents } from "@/games/memeler/test/fakes/fakeAnalytics";
-import { fakeClipboard } from "@/games/memeler/test/fakes/fakeClipboard";
 import { movePictureTo, seePicture, pictureGap } from "@/games/memeler/test/input/pictureControls";
 import { renderIn } from "@/games/memeler/test/renderIn";
 import { savedData } from "@/games/memeler/test/savedData";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
+import { fakeClipboard } from "@/shared/test/fakes/fakeClipboard";
 
 setupGameTests();
 

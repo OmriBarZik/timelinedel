@@ -9,9 +9,9 @@ import {
   pictureGap,
   wheelOn,
 } from "@/games/memeler/test/input/pictureControls";
-import { mouseWheel } from "@/games/memeler/test/input/realMouse";
 import { renderIn } from "@/games/memeler/test/renderIn";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
+import { mouseWheel } from "@/shared/test/input/realMouse";
 
 setupGameTests();
 

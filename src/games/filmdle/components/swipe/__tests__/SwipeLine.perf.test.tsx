@@ -6,9 +6,9 @@ import { PITCH } from "@/games/filmdle/hooks/swipe/useSwipePitch";
 import { marathonAnchorYearFor, marathonFilmsFor } from "@/games/filmdle/lib/catalog/daily";
 import { correctSlot } from "@/games/filmdle/lib/line/timeline";
 import { emptySave, writeSave } from "@/games/filmdle/lib/save/storage";
-import { setCpuThrottling } from "@/games/filmdle/test/input/cpuThrottling";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { setCpuThrottling } from "@/shared/test/input/cpuThrottling";
 
 const DAY = "2026-11-01";
 const FILMS_ON_LINE = 40;

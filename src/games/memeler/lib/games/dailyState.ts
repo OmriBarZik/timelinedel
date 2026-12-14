@@ -1,5 +1,4 @@
 import { anchorYearFor, dailyMemesFor } from "@/games/memeler/lib/catalog/daily";
-import { addDays } from "@/games/memeler/lib/catalog/dates";
 import { getMeme } from "@/games/memeler/lib/catalog/memes";
 import { correctSlot, isSlotCorrect, type LineItem } from "@/games/memeler/lib/line/timeline";
 import type {
@@ -10,6 +9,7 @@ import type {
   DailyStats,
 } from "@/games/memeler/lib/save/saveData";
 import type { GameOpenEvent } from "@/games/memeler/lib/services/analytics";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 /**
  * A day that can be played: well formed, and every one of its memes still in the catalog

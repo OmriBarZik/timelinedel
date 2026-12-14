@@ -2,9 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import { canAnimate } from "@/games/memeler/lib/display/motion";
-import { clamp } from "@/games/memeler/lib/line/clamp";
-import { directionSign } from "@/games/memeler/lib/line/directionSign";
 import type { LiveSlot } from "@/games/memeler/lib/line/liveSlot";
+import { clamp } from "@/shared/lib/line/clamp";
+import { directionSign } from "@/shared/lib/line/directionSign";
 import { centreGap, useSwipePitch } from "./useSwipePitch";
 
 /**

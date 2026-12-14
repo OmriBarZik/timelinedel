@@ -12,9 +12,9 @@ import {
   pictureGap,
   tapAt,
 } from "@/games/memeler/test/input/pictureControls";
-import { mouseDrag } from "@/games/memeler/test/input/realMouse";
 import { renderIn } from "@/games/memeler/test/renderIn";
 import { setupGameTests } from "@/games/memeler/test/setupGameTests";
+import { mouseDrag } from "@/shared/test/input/realMouse";
 
 // The line is as wide as a phone here (390px), so one gap-to-gap step is `PITCH`.
 setupGameTests();

@@ -7,9 +7,9 @@ import { PITCH } from "@/games/spindle/hooks/swipe/useSwipePitch";
 import { SONGS } from "@/games/spindle/lib/catalog/songs";
 import { createLiveSlot } from "@/games/spindle/lib/line/liveSlot";
 import type { LineItem } from "@/games/spindle/lib/line/timeline";
-import { expectAccessible } from "@/games/spindle/test/expectAccessible";
 import { renderIn } from "@/games/spindle/test/renderIn";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

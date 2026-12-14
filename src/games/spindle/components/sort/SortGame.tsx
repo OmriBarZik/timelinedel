@@ -2,7 +2,6 @@
 
 import type { ReactNode } from "react";
 import { Deck } from "@/games/spindle/components/deck/Deck";
-import { Announce } from "@/games/spindle/components/game/Announce";
 import { KeyHints } from "@/games/spindle/components/game/KeyHints";
 import { PlaceButton } from "@/games/spindle/components/game/PlaceButton";
 import { ScreenMain } from "@/games/spindle/components/game/ScreenMain";
@@ -25,6 +24,7 @@ import {
 import { isSlotCorrect, recordSlot } from "@/games/spindle/lib/line/timeline";
 import { track } from "@/games/spindle/lib/services/analytics";
 import { hasHeard } from "@/games/spindle/lib/services/player";
+import { Announce } from "@/shared/components/game/Announce";
 
 function sortScoreText(t: Messages, hits: number, total: number) {
   return hits === total ? t.sort.perfect : t.sort.score(hits, total);

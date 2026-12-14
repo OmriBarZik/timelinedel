@@ -2,8 +2,8 @@
 
 import { clsx } from "clsx";
 import { SwipeCardFace } from "@/games/memeler/components/swipe/card/SwipeCardFace";
-import { SwipeRailSpot } from "@/games/memeler/components/swipe/SwipeRailSpot";
 import type { LineItem } from "@/games/memeler/lib/line/timeline";
+import { SwipeRailSpot } from "@/shared/components/swipe/SwipeRailSpot";
 
 export function SwipeCard({ item, index, lit }: { item: LineItem; index: number; lit: boolean }) {
   return (

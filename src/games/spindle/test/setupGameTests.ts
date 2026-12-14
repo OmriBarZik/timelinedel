@@ -1,8 +1,8 @@
 import "@/app/globals.css";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
-import { installFakeAnalytics } from "@/games/spindle/test/fakes/fakeAnalytics";
 import { installFakeYouTube } from "@/games/spindle/test/fakes/fakeYouTube";
+import { installFakeAnalytics } from "@/shared/test/fakes/fakeAnalytics";
 
 /** Fix "today" and start every test with an empty save and a fresh YouTube and GA. */
 export function setupGameTests(now = "2026-11-01T10:00:00") {

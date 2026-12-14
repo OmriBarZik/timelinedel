@@ -2,10 +2,10 @@ import { screen } from "@testing-library/react";
 import { expect, it } from "vitest";
 import { userEvent } from "vitest/browser";
 import { Settings } from "@/games/filmdle/components/settings/Settings";
-import { expectAccessible } from "@/games/filmdle/test/expectAccessible";
 import { renderIn } from "@/games/filmdle/test/renderIn";
 import { savedData } from "@/games/filmdle/test/savedData";
 import { setupGameTests } from "@/games/filmdle/test/setupGameTests";
+import { expectAccessible } from "@/shared/test/expectAccessible";
 
 setupGameTests();
 

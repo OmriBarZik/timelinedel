@@ -1,5 +1,5 @@
+import { seededShuffle } from "@/shared/lib/catalog/random";
 import { type Meme, MEMES } from "./memes";
-import { seededShuffle } from "./random";
 
 export const DAILY_SIZE = 5;
 

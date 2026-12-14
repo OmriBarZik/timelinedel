@@ -8,7 +8,6 @@ import { SortGame } from "@/games/spindle/components/sort/SortGame";
 import { TimelineGame } from "@/games/spindle/components/timeline/TimelineGame";
 import { MESSAGES } from "@/games/spindle/i18n/messages";
 import type { SaveData } from "@/games/spindle/lib/save/saveData";
-import { trackedEvents } from "@/games/spindle/test/fakes/fakeAnalytics";
 import { fakeYouTube } from "@/games/spindle/test/fakes/fakeYouTube";
 import {
   lineTrack,
@@ -20,6 +19,7 @@ import { renderIn } from "@/games/spindle/test/renderIn";
 import { savedData } from "@/games/spindle/test/savedData";
 import { setupGameTests } from "@/games/spindle/test/setupGameTests";
 import type { Locale } from "@/shared/i18n/config";
+import { trackedEvents } from "@/shared/test/fakes/fakeAnalytics";
 
 // Arrow keys, Home and End are covered in SortGame.test.tsx.
 setupGameTests();

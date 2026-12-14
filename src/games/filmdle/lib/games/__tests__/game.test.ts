@@ -1,7 +1,6 @@
 import { expect, it } from "vitest";
 import { MESSAGES } from "@/games/filmdle/i18n/messages";
 import { anchorYearFor, marathonFilmsFor, dailyFilmsFor } from "@/games/filmdle/lib/catalog/daily";
-import { addDays } from "@/games/filmdle/lib/catalog/dates";
 import { getFilm, FILMS } from "@/games/filmdle/lib/catalog/films";
 import {
   ensureDailyDay,
@@ -13,6 +12,7 @@ import { ensureMarathonDay, marathonCurrent } from "@/games/filmdle/lib/games/ma
 import { correctSlot, isSlotCorrect, slotLabel } from "@/games/filmdle/lib/line/timeline";
 import type { SaveData } from "@/games/filmdle/lib/save/saveData";
 import { emptySave, setFilmLanguage } from "@/games/filmdle/lib/save/storage";
+import { addDays } from "@/shared/lib/catalog/dates";
 
 const DAY = "2026-11-01";
 
