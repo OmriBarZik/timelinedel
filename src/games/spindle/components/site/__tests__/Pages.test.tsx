@@ -2,6 +2,7 @@ import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import axe from "axe-core";
 import { isValidElement, type ReactNode } from "react";
 import { expect, it, vi } from "vitest";
+import GenreMarathonPage from "@/app/[lang]/spindle/marathon/[genre]/page";
 import * as Marathon from "@/app/[lang]/spindle/marathon/page";
 import HomePage from "@/app/[lang]/spindle/page";
 import * as Settings from "@/app/[lang]/spindle/settings/page";
@@ -28,6 +29,17 @@ const PAGES = [
     path: "/marathon",
     page: Marathon,
     title: (t: Messages) => t.meta.marathonTitle,
+  },
+  {
+    path: "/marathon/metal",
+    page: {
+      default: () =>
+        GenreMarathonPage({
+          params: Promise.resolve({ lang: current.lang, genre: "metal" }),
+          searchParams: Promise.resolve({}),
+        }),
+    },
+    title: (t: Messages) => t.meta.genreTitle(t.genres.names.metal),
   },
   {
     path: "/timeline",
