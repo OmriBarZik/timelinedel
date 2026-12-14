@@ -1,0 +1,107 @@
+/* ---------- Timelinedel's home page: one card per game (GameCard.tsx) ---------- */
+
+/* On a phone the cards are one column; on a desktop, three side by side. */
+.hub-games {
+  display: grid;
+  gap: var(--spacing-300);
+}
+
+@variant lg {
+  .hub-games {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A game's card: the game's art peeking out of its top corner, like the games' own sleeves. */
+.hub-card {
+  --hub-card: var(--color-daily);
+  --hub-card-ink: var(--color-daily-ink);
+
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-100);
+  min-height: 100%;
+  border-radius: var(--radius-card);
+  background: var(--hub-card);
+  padding: var(--sleeve-top) var(--spacing-250) var(--spacing-300);
+  color: var(--color-on-game);
+  box-shadow: var(--shadow-sleeve);
+  transition: transform var(--duration-fast) ease;
+}
+
+.hub-card:hover {
+  transform: translateY(calc(-1 * var(--spacing-25)));
+}
+
+.hub-card:active {
+  transform: scale(0.98);
+}
+
+.hub-card-spindle {
+  --hub-card: var(--color-daily);
+  --hub-card-ink: var(--color-daily-ink);
+  --label: var(--color-daily-label);
+}
+
+.hub-card-filmdle {
+  --hub-card: var(--color-marathon);
+  --hub-card-ink: var(--color-marathon-ink);
+  --label: var(--color-marathon-label);
+}
+
+.hub-card-memeler {
+  --hub-card: var(--color-timeline);
+  --hub-card-ink: var(--color-timeline-ink);
+  --label: var(--color-timeline-label);
+}
+
+/* The record, reel or grin: half out of the card's top corner. Holes show the card through. */
+.hub-art {
+  --color-reel-hole: var(--hub-card);
+  --color-grin-hole: var(--hub-card);
+
+  position: absolute;
+  top: calc(-1 * var(--sleeve-record-peek));
+  inset-inline-end: calc(-1 * var(--sleeve-record-peek));
+  width: var(--size-record-small);
+  height: var(--size-record-small);
+  border-radius: var(--radius-pill);
+}
+
+.hub-kind {
+  font-size: var(--text-2xs);
+  line-height: var(--text-2xs--line-height);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--hub-card-ink);
+}
+
+/* Wide letter-spacing breaks Hebrew. */
+[dir="rtl"] .hub-kind {
+  letter-spacing: normal;
+}
+
+.hub-desc {
+  color: var(--hub-card-ink);
+}
+
+/* "Play …": sits at the bottom of the card, whatever the description's length. */
+.hub-play {
+  margin-top: auto;
+  padding-top: var(--spacing-150);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-card {
+    transition: none;
+  }
+
+  .hub-card:hover,
+  .hub-card:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,40 @@
+/*
+ * Filmdle's own sizes: its swipe line. Every game has one, with different cards, so
+ * they're scoped to the game's pages (`.theme-filmdle`, set by its layout) instead of :root.
+ * Everything else is in src/shared/styles/tokens.css.
+ */
+.theme-filmdle {
+  /*
+   * The swipe line (SwipeLine.tsx). PITCH in useSwipeTrack.ts is gap + card width
+   * (160 + 104 = 264px), and DONE_PITCH in SwipeLine.tsx is a card plus its margins
+   * on a finished line (120px): keep them in step with these.
+   */
+  --swipe-height: calc(var(--spacing-3000) + var(--spacing-600));
+  --swipe-card-width: var(--spacing-1300);
+  --swipe-card-height: calc(var(--swipe-card-width) * 1.5);
+  --swipe-gap-width: var(--spacing-2000);
+  --swipe-pitch: calc(var(--swipe-gap-width) + var(--swipe-card-width));
+  --swipe-done-margin: var(--spacing-100);
+  --swipe-stem: var(--spacing-250);
+  --swipe-node: var(--spacing-150);
+  --swipe-pin: var(--spacing-300);
+  --swipe-drop: var(--spacing-300);
+  --swipe-track-top: var(--spacing-700);
+  /* The poster over the line (a film poster is 2:3). */
+  --swipe-poster-width: var(--spacing-1600);
+  --swipe-poster-height: calc(var(--swipe-poster-width) * 1.5);
+  /* The rail runs through the nodes' middle, measured from the top of the list. */
+  --swipe-rail: calc(var(--swipe-card-height) + var(--swipe-stem) + var(--swipe-node) / 2);
+}
+
+/* Desktop (`lg:`): a bigger line, with room for longer titles. useSwipePitch.ts measures
+   the strip, so the code that scrolls it follows these sizes. */
+@variant lg {
+  .theme-filmdle {
+    --swipe-card-width: var(--spacing-1700);
+    --swipe-gap-width: var(--spacing-2400);
+    --swipe-height: calc(var(--spacing-3200) + var(--spacing-1400));
+    --swipe-track-top: var(--spacing-1000);
+    --swipe-poster-width: var(--spacing-2200);
+  }
+}

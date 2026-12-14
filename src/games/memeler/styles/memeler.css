@@ -1,0 +1,9 @@
+/*
+ * Memeler's styles. src/app/globals.css loads every game's, so a rule here must not clash
+ * with another game's: its sizes, home page and swipe line are scoped to `.theme-memeler` (its
+ * layout's wrapper), and its other class names are its own (`picture-*`).
+ */
+@import "./tokens.css";
+@import "./picture.css";
+@import "./home.css";
+@import "./swipe.css";
